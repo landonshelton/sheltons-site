@@ -1,10 +1,10 @@
-<div id="spd-live" data-page="full-detail" data-v="39964c4f6c">
+<div id="spd-live" data-page="full-detail" data-v="10c2ea18ce">
 <!--
   Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
   slug:    /landing_page (his pick, made in GHL 2026-11-29)
   source:  his notebook sketch 2026-11-27, "New sales process with VSL
            included"; design system lifted from detailing.ghl.html
-  built:   2026-11-28 · v0.26, lead carries GoHighLevel-ready fields
+  built:   2026-11-28 · v0.27, answers kept 7 days on their phone, ?resume=1 link reopens the form where they stopped
   paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
            Custom Code element -> paste this whole file -> save. Nothing else
            on the page. Selling page: no nav bar, crest top-left in the hero.
@@ -815,13 +815,17 @@
     var o=data(stage),body=Object.keys(o).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(o[k]);}).join('&');
     try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body});}catch(e){}
   }
-  function save(){try{sessionStorage.setItem(KEY,JSON.stringify({c:data(''),v:vehs}));}catch(e){}}
+  // answers stay on their own phone for 7 days, so the link in the follow-up email opens where they stopped
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({c:data(''),v:vehs,t:Date.now()}));}catch(e){}}
   function load(){
-    var o;try{o=JSON.parse(sessionStorage.getItem(KEY)||'null');}catch(e){}if(!o||!o.c)return;
+    var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    if(o&&o.t&&Date.now()-o.t>7*864e5){o=null;try{localStorage.removeItem(KEY);}catch(e){}}
+    if(!o||!o.c)return false;
     ['first_name','last_name','phone','email','address','zip'].forEach(function(n){F(n).value=o.c[n]||'';});
     F('sms_consent').checked=o.c.sms_consent==='yes';F('newsletter').checked=o.c.newsletter==='yes';
     F('timing').value=o.c.timing||'';F('notes').value=o.c.notes||'';
     if(o.v&&o.v.length){vehs=o.v;cur=0;writeVeh(vehs[0]);}
+    return true;
   }
   function paint(){$$('.lvc,.lvns',form).forEach(function(l){var r=$('input[type=radio]',l);l.classList.toggle('sel',!!(r&&r.checked));});}
 
@@ -903,7 +907,7 @@
     try{if(navigator.vibrate)navigator.vibrate(30);}catch(x){}
     send('complete');done=true;track('fd_submit',{vehicles:vehs.length,timing:val('timing')},true);
     var fn=val('first_name');$('.fname',form).textContent=fn?', '+fn:'';
-    try{sessionStorage.removeItem(KEY);}catch(x){}
+    try{localStorage.removeItem(KEY);}catch(x){}
     show(5);$('.fdone',form).focus({preventScroll:true});
     if(!testing){
       if(window.gtag)try{gtag('event','generate_lead',{form:'full-detail-funnel'});}catch(x){}
@@ -956,7 +960,14 @@
       });
     });
   }
-  load();
+  var had=load();
+  // ?resume=1 is the link in the follow-up email: straight to the form, past step 1 if this phone still has it
+  if(/[?&]resume=/.test(location.search)){
+    var ok1=had&&val('first_name')&&val('phone').replace(/\D/g,'').length===10&&/^\S+@\S+\.\S+$/.test(val('email'))&&F('sms_consent').checked;
+    if(ok1){sentPartial=true;show(2);}
+    track('fd_resume',{saved:ok1?'yes':'no'},true);
+    setTimeout(function(){try{form.scrollIntoView({block:'start'});}catch(e){}},400);
+  }
 })();
 </script>
 <script>(function(){var r=document.querySelectorAll('.spd[class*=" spd-"]');function f(){var s=(innerWidth-document.documentElement.clientWidth)+"px";r.forEach(function(e){e.style.setProperty("--sbw",s);for(var p=e.parentElement;p&&p!==document.body;p=p.parentElement){var c=getComputedStyle(p);if(c.overflowX!=="visible"||c.overflowY!=="visible")p.style.overflow="visible"}})}f();addEventListener("resize",f)})();</script>
