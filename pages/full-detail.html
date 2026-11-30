@@ -1,10 +1,10 @@
-<div id="spd-live" data-page="full-detail" data-v="10c2ea18ce">
+<div id="spd-live" data-page="full-detail" data-v="ced9401e4a">
 <!--
   Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
   slug:    /landing_page (his pick, made in GHL 2026-11-29)
   source:  his notebook sketch 2026-11-27, "New sales process with VSL
            included"; design system lifted from detailing.ghl.html
-  built:   2026-11-28 · v0.27, answers kept 7 days on their phone, ?resume=1 link reopens the form where they stopped
+  built:   2026-11-28 · v0.28, form connected: sends to the lead relay; tag full-detail-started until they finish
   paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
            Custom Code element -> paste this whole file -> save. Nothing else
            on the page. Selling page: no nav bar, crest top-left in the hero.
@@ -400,7 +400,7 @@
 </section>
 
 <section class="fsec" id="start">
-  <form class="fcard" data-endpoint="" data-test="" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" data-vehicles="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/" data-price-set='{"0":{"Coupe/Sedan":200,"Small/Midsize Suv":210,"Truck/Large Suv":220},"1":{"Coupe/Sedan":300,"Small/Midsize Suv":320,"Truck/Large Suv":340},"2":{"Coupe/Sedan":350,"Small/Midsize Suv":370,"Truck/Large Suv":390},"3":{"Coupe/Sedan":780,"Small/Midsize Suv":800,"Truck/Large Suv":820}}' data-price-interior-share="0.6" data-price-spread='{"0":80,"1":80,"2":100,"3":350}' novalidate>
+  <form class="fcard" data-endpoint="https://iris-lead-relay-173264348499.us-central1.run.app/form" data-test="" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" data-vehicles="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/" data-price-set='{"0":{"Coupe/Sedan":200,"Small/Midsize Suv":210,"Truck/Large Suv":220},"1":{"Coupe/Sedan":300,"Small/Midsize Suv":320,"Truck/Large Suv":340},"2":{"Coupe/Sedan":350,"Small/Midsize Suv":370,"Truck/Large Suv":390},"3":{"Coupe/Sedan":780,"Small/Midsize Suv":800,"Truck/Large Suv":820}}' data-price-interior-share="0.6" data-price-spread='{"0":80,"1":80,"2":100,"3":350}' novalidate>
     <button class="ftest" type="button" hidden>Fill test answers</button>
     <div class="fprog" aria-hidden="true" hidden><i class="on"></i><i></i><i></i><i></i></div>
 
@@ -803,7 +803,7 @@
     o.vehicle=list.map(vname).join(' + ');
     o.condition=list.map(function(v){return 'Exterior '+LV[v.ext]+' / Interior '+LV[v.int];}).join(' + ');
     o.price_range=(list.length&&r.state==='ok')?('$'+r.hi+'-$'+r.lo):(list.length&&r.state==='call'?'on the call':'');
-    o.tags='full-detail-lead'+(F('newsletter').checked?',newsletter':'');
+    o.tags=(stage==='complete'?'full-detail-lead':'full-detail-started')+(F('newsletter').checked?',newsletter':'');
     o.watched_video=sent.fd_video_100?'all of it':sent.fd_video_75?'most of it':sent.fd_video_25?'some of it':sent.fd_video_play?'started it':'no';
     o.stage=stage;o.source='full-detail-funnel';o.page=location.href;if(testing)o.test='yes';
     location.search.replace(/[?&](utm_[a-z]+|fbclid)=([^&]*)/g,function(_,k,v){o[k]=decodeURIComponent(v);});
