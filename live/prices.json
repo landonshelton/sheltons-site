@@ -1,6 +1,78 @@
 {
- "at": "2026-11-29T11:57:25Z",
+ "at": "2026-11-30T11:56:40Z",
  "products": {
+  "w68VQJr26VQfdcucU1RP": {
+   "name": "Interior Restoration (Lvl 3)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 470.0,
+    "Small/Midsize Suv": 480.0,
+    "Truck/Large Suv": 490.0
+   }
+  },
+  "yrxIL6Wh3M8rq0M5ZOI8": {
+   "name": "Interior Reset (Lvl 2)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 210.0,
+    "Small/Midsize Suv": 220.0,
+    "Truck/Large Suv": 235.0
+   }
+  },
+  "SMoDMifOIL94LBaITAtJ": {
+   "name": "Interior Detail (Lvl 1)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 180.0,
+    "Small/Midsize Suv": 190.0,
+    "Truck/Large Suv": 205.0
+   }
+  },
+  "zHuvyF4gvNySHCxL3j1I": {
+   "name": "Interior Maintenance (Lvl 0)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 120.0,
+    "Small/Midsize Suv": 125.0,
+    "Truck/Large Suv": 130.0
+   }
+  },
+  "3XjchQAot3eTwarwgIhT": {
+   "name": "Exterior Restoration (Lvl 3)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 310.0,
+    "Small/Midsize Suv": 320.0,
+    "Truck/Large Suv": 330.0
+   }
+  },
+  "0LrRk5Y6ICOBVtPwVfpu": {
+   "name": "Exterior Reset (Lvl 2)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 140.0,
+    "Small/Midsize Suv": 150.0,
+    "Truck/Large Suv": 155.0
+   }
+  },
+  "NdPPCLGG4S0e6eU4Sgny": {
+   "name": "Exterior Detail (Lvl 1)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 120.0,
+    "Small/Midsize Suv": 130.0,
+    "Truck/Large Suv": 135.0
+   }
+  },
+  "h9czXN19EQjpQlaiuCyC": {
+   "name": "Exterior Maintenance (Lvl 0)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 80.0,
+    "Small/Midsize Suv": 85.0,
+    "Truck/Large Suv": 90.0
+   }
+  },
   "sA39RshSONKfIkFyOPiT": {
    "name": "INCREDIBLE SUDS - Diy Detail",
    "shop": false,
@@ -34,8 +106,8 @@
    "shop": true,
    "tiers": {
     "Coupe/Sedan": 300.0,
-    "Small/Midsize Suv": 330.0,
-    "Truck/Large Suv": 370.0
+    "Small/Midsize Suv": 320.0,
+    "Truck/Large Suv": 340.0
    }
   },
   "FyRzTtFhWq1pkAMSJGd0": {
