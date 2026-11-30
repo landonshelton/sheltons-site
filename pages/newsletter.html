@@ -1,4 +1,4 @@
-<div id="spd-live" data-page="newsletter" data-v="eb5ed59e85">
+<div id="spd-live" data-page="newsletter" data-v="7903066ead">
 <!--
   Shelton's Premium Detail · NEWSLETTER page
   slug:    /newsletter   (the welcome email's topic buttons land here)
@@ -192,6 +192,7 @@
 .spd .nl-save .msg{font:600 15px/1.5 var(--b);color:#fff;min-height:1.5em}
 .spd .nl-save .msg.bad{color:#fca5a5}
 .spd .nl-save small{font:400 13px/1.5 var(--b);color:#8896a4}
+.spd .nl-form.known .ask{display:none}
 @media (max-width:640px){.spd .nl-save{padding:22px 18px 24px}.spd .nl-topic{padding:18px 52px 20px 18px}}
 </style>
 
@@ -224,9 +225,9 @@
     </div>
     <div class="nl-save">
       <h3>Save your topics</h3>
-      <p>Tell us where to send them. Come back any time, tick different ones, and save again. Whatever is ticked when you save is what you'll get.</p>
-      <label>First name<input type="text" name="first_name" autocomplete="given-name" maxlength="40" required></label>
-      <label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+      <p><span class="ask">Tell us where to send them. </span>Come back any time, tick different ones, and save again. Whatever is ticked when you save is what you'll get.</p>
+      <label class="ask">First name<input type="text" name="first_name" autocomplete="given-name" maxlength="40" required></label>
+      <label class="ask">Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
       <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit">Save my topics</button>
       <p class="msg" role="status" aria-live="polite"></p>
@@ -254,34 +255,40 @@
   var form=root.querySelector('.nl-form');if(!form)return;
   var msg=form.querySelector('.msg'),btn=form.querySelector('button');
   var boxes=[].slice.call(form.querySelectorAll('input[name=topic]'));
-  /* GoHighLevel workflow "Newsletter topics from page": one post per topic.
-     tag = the topic to add (or x), action = the topic to take off (or x). */
+  /* One post saves all five topics. tag, tag2..tag5 = topics to add (or x);
+     action, action2..action5 = topics to take off (or x).
+     HOOK: workflow "Newsletter topics from page", finds the contact by email.
+     HOOK_ID: workflow "Newsletter topics from email link", finds the contact
+     by the id the email's button carries as ?c=, so nothing is retyped. */
   var HOOK='https://services.leadconnectorhq.com/hooks/APIZWTR9O23KwRhciukF/webhook-trigger/e983afc8-9fb7-4e53-9f9f-14a8a3ed5b0c';
+  var HOOK_ID='https://services.leadconnectorhq.com/hooks/APIZWTR9O23KwRhciukF/webhook-trigger/u1Wi6T0l7TzPrUdER19T';
+  var cid='';try{cid=(new URLSearchParams(location.search).get('c')||'').trim();}catch(e){}
+  if(!/^[A-Za-z0-9]{12,40}$/.test(cid))cid='';
+  if(cid)form.classList.add('known');
+  var KEY='spd-news-topics';
+  try{var kept=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach(function(b){if(kept.indexOf(b.value)>-1)b.checked=true;});}catch(e){}
   function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad);}
   function paint(){boxes.forEach(function(b){b.parentNode.classList.toggle('on',b.checked);});}
   boxes.forEach(function(b){b.addEventListener('change',paint);});paint();
-  function post(first,email,b){
-    return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      first_name:first,email:email,tag:b.checked?b.value:'x',action:b.checked?'x':b.value,source:'newsletter-page'})})
-      .then(function(r){if(!r.ok)throw 0;});
-  }
-  function wait(ms){return new Promise(function(ok){setTimeout(ok,ms);});}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var first=form.first_name.value.trim(),email=form.email.value.trim();
     if(form.company.value)return;
-    if(!first){say('Add your first name.',1);form.first_name.focus();return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Enter the email you want them sent to.',1);form.email.focus();return;}
-    btn.disabled=true;
-    var i=0,chain=Promise.resolve();
-    boxes.forEach(function(b){
-      chain=chain.then(function(){i++;say('Saving '+i+' of '+boxes.length+'...');return post(first,email,b);})
-                 .then(function(){return wait(3000);});
-    });
-    chain.then(function(){
-      var n=boxes.filter(function(b){return b.checked;}).length;
-      say(n?'Saved. You\'re set for '+n+' topic'+(n>1?'s':'')+'.':'Saved. You\'re not on any topic right now.');
-    }).catch(function(){say("That didn't go through. Try again in a minute.",1);})
+    var body={source:cid?'newsletter-link':'newsletter-page'};
+    boxes.forEach(function(b,i){var n=i?String(i+1):'';body['tag'+n]=b.checked?b.value:'x';body['action'+n]=b.checked?'x':b.value;});
+    if(cid){body.contact_id=cid;}
+    else{
+      var first=form.first_name.value.trim(),email=form.email.value.trim();
+      if(!first){say('Add your first name.',1);form.first_name.focus();return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Enter the email you want them sent to.',1);form.email.focus();return;}
+      body.first_name=first;body.email=email;
+    }
+    btn.disabled=true;say('Saving...');
+    fetch(cid?HOOK_ID:HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw 0;
+        var on=boxes.filter(function(b){return b.checked;}),n=on.length;
+        try{localStorage.setItem(KEY,JSON.stringify(on.map(function(b){return b.value;})));}catch(x){}
+        say(n?'Saved. You\'re set for '+n+' topic'+(n>1?'s':'')+'.':'Saved. You\'re not on any topic right now.');
+      }).catch(function(){say("That didn't go through. Try again in a minute.",1);})
       .then(function(){btn.disabled=false;});
   });
 })();
