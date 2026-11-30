@@ -1,4 +1,4 @@
-<div id="spd-live" data-page="newsletter" data-v="afda4f0c9a">
+<div id="spd-live" data-page="newsletter" data-v="a4ba9f6e85">
 <!--
   Shelton's Premium Detail · NEWSLETTER page
   slug:    /newsletter   (the welcome email's topic buttons land here)
@@ -170,23 +170,29 @@
 .spd[class*=" spd-"]{width:calc(100vw - var(--sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--sbw,0px) / 2)!important;margin-right:0!important}
 
 /* newsletter */
-.spd .nl-topics{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.spd .nl-topic{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;display:grid;gap:8px;align-content:start}
+.spd .nl-form{max-width:980px;margin:0 auto;display:grid;gap:22px}
+.spd .nl-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.spd .nl-topic{position:relative;display:grid;gap:8px;align-content:start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:22px 56px 24px 22px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.spd .nl-topic input{position:absolute;opacity:0;width:1px;height:1px}
 .spd .nl-topic h3{margin:0;font:800 18px/1.25 var(--h);color:var(--navy)}
 .spd .nl-topic p{font:400 15px/1.55 var(--b);color:var(--soft)}
-.spd .nl-topic .dot{width:34px;height:4px;border-radius:4px;background:var(--blue)}
-.spd .nl-form{max-width:560px;margin:0 auto;background:var(--navy);border-radius:18px;padding:28px 26px 30px;display:grid;gap:14px;color:#fff}
-.spd .nl-form h3{margin:0;font:800 22px/1.2 var(--h);color:#fff}
-.spd .nl-form p{font:400 15px/1.55 var(--b);color:#dfe6ee}
-.spd .nl-form label{display:grid;gap:6px;font:600 12px/1 var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l)}
-.spd .nl-form input[type=text],.spd .nl-form input[type=email]{width:100%;height:50px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#fff;color:var(--navy);font:500 16px/1 var(--b);padding:0 14px;margin:0;box-shadow:none}
-.spd .nl-form button{height:54px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:800 15px/1 var(--h);letter-spacing:.04em;cursor:pointer;margin:4px 0 0;padding:0 20px}
-.spd .nl-form button[disabled]{opacity:.6;cursor:default}
-.spd .nl-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.spd .nl-form .msg{font:600 15px/1.5 var(--b);color:#fff;min-height:1.5em}
-.spd .nl-form .msg.bad{color:#fca5a5}
-.spd .nl-form small{font:400 13px/1.5 var(--b);color:#8896a4}
-@media (max-width:640px){.spd .nl-form{padding:22px 18px 24px}}
+.spd .nl-topic .box{position:absolute;top:20px;right:20px;width:26px;height:26px;border-radius:8px;border:2px solid #c9d2dc;background:#fff;display:grid;place-items:center;color:#fff;font:800 16px/1 var(--h)}
+.spd .nl-topic:hover{border-color:var(--blue-l)}
+.spd .nl-topic.on{border-color:var(--blue);background:var(--blue-bg);box-shadow:0 6px 18px rgba(59,143,196,.18)}
+.spd .nl-topic.on .box{background:var(--blue);border-color:var(--blue)}
+.spd .nl-topic input:focus-visible ~ .box{outline:3px solid var(--blue-l);outline-offset:2px}
+.spd .nl-save{max-width:560px;width:100%;margin:0 auto;background:var(--navy);border-radius:18px;padding:26px 26px 28px;display:grid;gap:14px;color:#fff}
+.spd .nl-save h3{margin:0;font:800 22px/1.2 var(--h);color:#fff}
+.spd .nl-save p{font:400 15px/1.55 var(--b);color:#dfe6ee}
+.spd .nl-save label{display:grid;gap:6px;font:600 12px/1 var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l)}
+.spd .nl-save input[type=text],.spd .nl-save input[type=email]{width:100%;height:50px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#fff;color:var(--navy);font:500 16px/1 var(--b);padding:0 14px;margin:0;box-shadow:none}
+.spd .nl-save button{height:54px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:800 15px/1 var(--h);letter-spacing:.04em;cursor:pointer;margin:4px 0 0;padding:0 20px}
+.spd .nl-save button[disabled]{opacity:.6;cursor:default}
+.spd .nl-save .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.spd .nl-save .msg{font:600 15px/1.5 var(--b);color:#fff;min-height:1.5em}
+.spd .nl-save .msg.bad{color:#fca5a5}
+.spd .nl-save small{font:400 13px/1.5 var(--b);color:#8896a4}
+@media (max-width:640px){.spd .nl-save{padding:22px 18px 24px}.spd .nl-topic{padding:18px 52px 20px 18px}}
 </style>
 
 <div class="spd spd-newsletter">
@@ -207,26 +213,25 @@
 </header>
 
 <section class="sec">
-  <div class="sechead"><p class="eyebrow">Newsletter</p><h2>Thank you. You're on the list.</h2><p class="lead">You only get the topics you pick. Our aim is simple: give you as much value as we can, and nothing you didn't ask for.</p></div>
-  <div class="nl-topics">
-    <div class="nl-topic"><span class="dot"></span><h3>Car care tips</h3><p>How to keep your vehicle looking right between details, from the people who clean them every day.</p></div>
-    <div class="nl-topic"><span class="dot"></span><h3>Behind the business</h3><p>How we run a detailing company on Cedar Creek Lake. What's working, what isn't, and what we're building next.</p></div>
-    <div class="nl-topic"><span class="dot"></span><h3>Fun events</h3><p>Events around the lake and the ones we're part of.</p></div>
-    <div class="nl-topic"><span class="dot"></span><h3>New offers we're testing</h3><p>A first look at new packages and deals before anyone else sees them.</p></div>
-    <div class="nl-topic"><span class="dot"></span><h3>Our newest and best jobs</h3><p>Before and afters from the jobs we're proudest of.</p></div>
-  </div>
-</section>
-
-<section class="sec alt">
+  <div class="sechead"><p class="eyebrow">Newsletter</p><h2>Thank you. You're on the list.</h2><p class="lead">You only get the topics you pick. Tap the ones you want, then save. Our aim is simple: give you as much value as we can, and nothing you didn't ask for.</p></div>
   <form class="nl-form" novalidate>
-    <h3>Pick or change your topics any time</h3>
-    <p>Enter your email and we'll send you a fresh set of topic buttons. Tap the ones you want.</p>
-    <label>First name<input type="text" name="first_name" autocomplete="given-name" maxlength="40"></label>
-    <label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
-    <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-    <button type="submit">Email me my topic buttons</button>
-    <p class="msg" role="status" aria-live="polite"></p>
-    <small>Want off a topic? Reply to any of our emails and we'll take it off. Every email also has an unsubscribe link.</small>
+    <div class="nl-topics">
+      <label class="nl-topic"><input type="checkbox" name="topic" value="car-care"><span class="box">&#10003;</span><h3>Car care tips</h3><p>How to keep your vehicle looking right between details, from the people who clean them every day.</p></label>
+      <label class="nl-topic"><input type="checkbox" name="topic" value="business"><span class="box">&#10003;</span><h3>Behind the business</h3><p>How we run a detailing company on Cedar Creek Lake. What's working, what isn't, and what we're building next.</p></label>
+      <label class="nl-topic"><input type="checkbox" name="topic" value="events"><span class="box">&#10003;</span><h3>Fun events</h3><p>Events around the lake and the ones we're part of.</p></label>
+      <label class="nl-topic"><input type="checkbox" name="topic" value="offers"><span class="box">&#10003;</span><h3>New offers we're testing</h3><p>A first look at new packages and deals before anyone else sees them.</p></label>
+      <label class="nl-topic"><input type="checkbox" name="topic" value="jobs"><span class="box">&#10003;</span><h3>Our newest and best jobs</h3><p>Before and afters from the jobs we're proudest of.</p></label>
+    </div>
+    <div class="nl-save">
+      <h3>Save your topics</h3>
+      <p>Tell us where to send them. Come back any time, tick different ones, and save again. Whatever is ticked when you save is what you'll get.</p>
+      <label>First name<input type="text" name="first_name" autocomplete="given-name" maxlength="40" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+      <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit">Save my topics</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <small>Every email we send also has an unsubscribe link.</small>
+    </div>
   </form>
 </section>
 
@@ -248,17 +253,35 @@
   var root=document.querySelector('.spd.spd-newsletter');if(!root)return;
   var form=root.querySelector('.nl-form');if(!form)return;
   var msg=form.querySelector('.msg'),btn=form.querySelector('button');
-  var HOOK='https://services.leadconnectorhq.com/hooks/APIZWTR9O23KwRhciukF/webhook-trigger/a7e16a0c-0982-448f-91b4-fc6e1a59bced';
+  var boxes=[].slice.call(form.querySelectorAll('input[name=topic]'));
+  /* GoHighLevel workflow "Newsletter topics from page": one post per topic.
+     tag = the topic to add (or x), action = the topic to take off (or x). */
+  var HOOK='https://services.leadconnectorhq.com/hooks/APIZWTR9O23KwRhciukF/webhook-trigger/e983afc8-9fb7-4e53-9f9f-14a8a3ed5b0c';
   function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad);}
+  function paint(){boxes.forEach(function(b){b.parentNode.classList.toggle('on',b.checked);});}
+  boxes.forEach(function(b){b.addEventListener('change',paint);});paint();
+  function post(first,email,b){
+    return fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      first_name:first,email:email,tag:b.checked?b.value:'x',action:b.checked?'x':b.value,source:'newsletter-page'})})
+      .then(function(r){if(!r.ok)throw 0;});
+  }
+  function wait(ms){return new Promise(function(ok){setTimeout(ok,ms);});}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var first=form.first_name.value.trim(),email=form.email.value.trim();
     if(form.company.value)return;
+    if(!first){say('Add your first name.',1);form.first_name.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Enter the email you want them sent to.',1);form.email.focus();return;}
-    btn.disabled=true;say('Sending...');
-    fetch(HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first_name:first||'there',email:email,source:'newsletter-page'})})
-      .then(function(r){if(!r.ok)throw 0;say('Sent. Check your inbox for your topic buttons.');form.reset();})
-      .catch(function(){say("That didn't go through. Try again in a minute.",1);})
+    btn.disabled=true;
+    var i=0,chain=Promise.resolve();
+    boxes.forEach(function(b){
+      chain=chain.then(function(){i++;say('Saving '+i+' of '+boxes.length+'...');return post(first,email,b);})
+                 .then(function(){return wait(3000);});
+    });
+    chain.then(function(){
+      var n=boxes.filter(function(b){return b.checked;}).length;
+      say(n?'Saved. You\'re set for '+n+' topic'+(n>1?'s':'')+'.':'Saved. You\'re not on any topic right now.');
+    }).catch(function(){say("That didn't go through. Try again in a minute.",1);})
       .then(function(){btn.disabled=false;});
   });
 })();
