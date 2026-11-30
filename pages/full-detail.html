@@ -1,0 +1,975 @@
+<div id="spd-live" data-page="full-detail" data-v="ced9401e4a">
+<!--
+  Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
+  slug:    /landing_page (his pick, made in GHL 2026-11-29)
+  source:  his notebook sketch 2026-11-27, "New sales process with VSL
+           included"; design system lifted from detailing.ghl.html
+  built:   2026-11-28 · v0.28, form connected: sends to the lead relay; tag full-detail-started until they finish
+  paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
+           Custom Code element -> paste this whole file -> save. Nothing else
+           on the page. Selling page: no nav bar, crest top-left in the hero.
+  video:   NOT SHOT YET. When the VSL exists, put its link in data-video on
+           the .vsl box (a .mp4 link is best; YouTube and Vimeo work). It
+           starts by itself, muted, when the page loads, with "Tap to
+           unmute" over it; the tap turns the sound on and starts it over.
+           Empty = placeholder.
+  form:    NOT CONNECTED YET. Four steps: contact -> address and vehicle ->
+           condition, outside and inside picked apart -> the vehicles, the
+           added-up price range, timing -> "We will call you shortly".
+           They can add more vehicles from the last step. Set
+           data-endpoint on the <form> to the GoHighLevel inbound webhook
+           and it posts twice: once when step one is finished (stage=partial,
+           so a half-finished form is still a number to call) and once at the
+           end (stage=complete). Empty = the form walks through and sends
+           nothing.
+  vehicle: year -> make -> model are pick lists read from vehicles/<year>.json
+           (built from the EPA and NHTSA lists, 1995-2027). Size comes with
+           the model, so nobody picks a size unless the model isn't listed.
+           Trim is typed, with suggestions where the data has any.
+  price:   data-price-set is his set prices, 2026-11-29: what a vehicle costs
+           with both sides at that level, by size (Level 0 $200/$210/$220,
+           Level 1 $300/$320/$340, Level 2 $350/$370/$390, Level 3
+           $780/$800/$820). Each side is priced by its own level: interior
+           60% of that level's set price, exterior 40%, so a mixed vehicle
+           lands between the two set prices and a matched one equals the set
+           price exactly. High is said first: + $80, + $100 if the worse side
+           is Level 2, + $350 if it's Level 3 (data-price-spread). Vehicles
+           add up. URABLE DOES NOT HOLD THESE NUMBERS YET. The lead carries
+           set_price, exterior_price and interior_price.
+  photos:  each level card shows img/level-N-ext-main.jpg (or -int-), and
+           the pop-up shows level-N-ext-1.jpg, -2.jpg... Where he picked a
+           set for the vehicle's type on the photo board, the card and
+           pop-up use level-N-ext-T-main.jpg / -T-1.jpg (T truck, S SUV,
+           C car) instead. Which sets exist is the SETS list in the
+           script: "T-0-ext":3 means three truck photos for Level 0
+           exterior. No set for a type falls back to the plain photos.
+  words:   the pop-up line for a level is his wording in INFO. WORDS in the
+           script overrides it for one vehicle type and level ("S-2" = SUV,
+           Reset), written the way that customer talks.
+  track:   every step fires a Google Analytics event (and a Meta custom
+           event when the pixel is on the page): fd_video_play,
+           fd_video_25/50/75/100 (.mp4 videos only), fd_form_start,
+           fd_step1_contact, fd_step2_vehicle, fd_step3_condition,
+           fd_submit, and fd_exit with last_step = how far they got.
+           Test fills send none of them.
+  video:   nobody has to watch it to fill the form (his rule 2026-11-29).
+           The lead carries watched_video: no / started it / some of it /
+           most of it / all of it, so whoever calls knows.
+  boxes:   "Text me about my appointment" must be ticked to go on (his rule
+           2026-11-29). The newsletter box is a free choice; fd_newsletter_join
+           counts who ticks it, and the lead carries newsletter=yes/no so
+           they can go on their own list later.
+  address: data-maps-key holds a Google Maps browser key (made 2026-11-29,
+           project iris-509002, locked to sheltonspremiumdetail.com and to
+           Maps + Places). The address field suggests real addresses as they
+           type and fills the zip from the one they pick. It only works on
+           his domain; anywhere else the field is a plain typed address.
+  youtube: the "Not convinced we're the best in the area? Try our YouTube"
+           section sits above the closing banner, hidden. Put the channel
+           link in data-youtube on that section and it shows.
+  test:    data-test="1" on the <form>, or #test on the end of the address,
+           shows a "Fill test answers" button. Test sends carry test=yes.
+  live:    rating + review count (data-live) come from sitewire.js.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+.spd{--navy:#0b1220;--footer:#080d18;--blue:#3b8fc4;--blue-l:#7fbce4;--blue-bg:#eef6fc;--bg2:#f7f8fa;--soft:#4a5568;--muted:#8896a4;--line:#e8ecf0;--gold:#f59e0b;--h:'Montserrat',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
+  font-family:var(--b);font-size:16px;color:var(--navy);background:#fff;position:relative;width:100%;min-width:0;line-height:1.5;text-align:left;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.spd *,.spd *::before,.spd *::after{box-sizing:border-box}
+.spd img{max-width:100%;border:0}
+.spd p,.spd h1,.spd h2,.spd h4,.spd ul{margin:0}
+.spd a{text-decoration:none}
+
+/* buttons */
+.spd .cta{background:var(--blue);color:#fff;border-radius:99px;font:700 11px/1 var(--h);letter-spacing:.18em;text-transform:uppercase;padding:13px 22px;white-space:nowrap;display:inline-block;text-align:center}
+.spd .cta.big{font-size:12px;padding:17px 30px}
+.spd .cta:hover{color:#fff;filter:brightness(1.07)}
+.spd .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+
+/* hero + photo banners */
+.spd .hero{background:var(--navy);color:#fff;text-align:center;padding:96px 24px 72px;display:grid;gap:18px;justify-items:center}
+.spd .dhero{position:relative;background:linear-gradient(180deg,rgba(11,18,32,.72) 0%,rgba(11,18,32,.55) 55%,rgba(11,18,32,.92) 100%),url(https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/hp-63.jpg) center 55%/cover no-repeat}
+.spd .dhero .crest{position:absolute;top:18px;left:22px;height:48px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.spd .hero h1,.spd .pbh{margin:0;font:700 clamp(1.7rem,3.9vw,2.9rem)/1.12 var(--h);letter-spacing:-.005em;text-wrap:balance;max-width:20ch;text-transform:uppercase;color:#fff}
+.spd .hero .sub{margin:0;font:400 17px/1.5 var(--b);color:rgba(255,255,255,.82);max-width:44ch;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.spd .pbanner{background-size:cover;background-position:center 55%;background-repeat:no-repeat;padding:110px 24px 90px}
+.spd .pbanner .sub{color:rgba(255,255,255,.85)}
+.spd .rating{display:flex;align-items:center;gap:8px;font:500 14px/1 var(--b);color:rgba(255,255,255,.9)}
+.spd .rating svg{width:18px;height:18px;flex:none}
+.spd .rating .stars{color:var(--gold);letter-spacing:.08em;font-size:15px}
+.spd .rating b{font:800 15px var(--h)}
+.spd .rating .sep{opacity:.4}
+
+
+/* sections */
+.spd .sec{padding:72px 40px;background:#fff}
+.spd .sec.alt{background:var(--bg2)}
+.spd .sechead{max-width:760px;margin:0 auto 36px;text-align:center;display:grid;gap:12px;justify-items:center}
+.spd .sechead h2{font:800 clamp(1.6rem,3vw,2.5rem)/1.12 var(--h);letter-spacing:-.02em;text-wrap:balance;color:var(--navy)}
+.spd .lead{font:400 17px/1.55 var(--b);color:var(--soft);max-width:60ch}
+
+
+/* proof: hand-picked Google reviews */
+.spd .gcards{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.spd .gcard,.spd .sw-review{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;box-shadow:0 10px 30px rgba(11,18,32,.12);font-family:var(--b);min-width:0}
+.spd .t0{transform:rotate(-2deg)}
+.spd .t1{transform:rotate(1.5deg) translateY(-10px)}
+.spd .t2{transform:rotate(2.5deg)}
+.spd .ghead,.spd .sw-rhead{display:flex;gap:10px;align-items:center}
+.spd .gav,.spd .sw-av{width:36px;height:36px;min-width:36px;border-radius:50%;object-fit:cover;flex:none;display:block}
+.spd .ghead b,.spd .sw-rhead b{display:block;font:600 14px/1.4 var(--b);color:var(--navy)}
+.spd .ghead small,.spd .sw-rhead small{display:block;color:var(--muted);font-size:12px}
+.spd .gstars{display:flex;gap:8px;align-items:center;margin:8px 0}
+.spd .gstars span,.spd .sw-stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.spd .sw-stars{margin:8px 0}
+.spd .gstars small{color:var(--muted);font-size:12px}
+.spd .gstars svg{width:18px;height:18px;flex:none;margin-left:auto}
+.spd .gcard p,.spd .sw-review p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--navy);overflow-wrap:anywhere}
+.spd .gcard mark{background:#fff3a3;color:inherit;padding:0 2px}
+.spd .gcard>img,.spd .sw-photo{width:120px;height:90px;object-fit:cover;border-radius:4px;display:block}
+.spd .disc{max-width:62ch;margin:34px auto 0;text-align:center;font-size:13px;color:var(--muted)}
+
+
+/* package checklists */
+.spd .snips{padding:44px 24px 56px}
+.spd .snl{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px}
+.spd .snl li{position:relative;margin:0;padding-left:34px;font:400 17px/1.5 var(--b);color:var(--soft)}
+.spd .snl li b{font-weight:700;color:var(--navy)}
+.spd .snl li::before{content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+
+/* the packed review board, as on the maintenance page */
+.spd .gcards.board{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1300px;gap:0 2px;padding:10px 0 26px;overflow:hidden}
+.spd .board .gcard{box-shadow:0 8px 24px rgba(11,18,32,.16);padding:26px 12px 24px;margin:-14px -6px 0;font-size:12.5px}
+.spd .board .gcard p{font-size:12.5px;margin-bottom:6px}
+.spd .board .gcard>img{width:100px;height:72px}
+.spd .board .gcard:nth-child(6n+1){transform:rotate(-2.5deg)}
+.spd .board .gcard:nth-child(6n+2){transform:rotate(1.5deg) translateY(10px)}
+.spd .board .gcard:nth-child(6n+3){transform:rotate(-1deg) translateY(-6px)}
+.spd .board .gcard:nth-child(6n+4){transform:rotate(2.5deg) translateY(8px)}
+.spd .board .gcard:nth-child(6n+5){transform:rotate(-1.5deg)}
+.spd .board .gcard:nth-child(6n){transform:rotate(1deg) translateY(12px)}
+.spd .board .gcard:nth-child(odd){z-index:2;position:relative}
+.spd .board .gcard:nth-child(3n){z-index:3;position:relative}
+@media (max-width:1000px){
+  .spd .gcards.board{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .spd .board .gcard{margin:-10px -4px 0}
+  .spd .board .gcard:nth-child(6n+2){transform:rotate(1.5deg) translateY(5px)}
+  .spd .board .gcard:nth-child(6n+3){transform:rotate(-1deg) translateY(-3px)}
+  .spd .board .gcard:nth-child(6n+4){transform:rotate(2deg) translateY(4px)}
+  .spd .board .gcard:nth-child(6n){transform:rotate(1deg) translateY(6px)}
+}
+@media (max-width:600px){
+  .spd .gcards.board{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0 20px}
+  .spd .board .gcard{margin:-8px -3px 0;padding:18px 10px 20px}
+  .spd .board .gcard p{font-size:12px}
+  .spd .board .gstars{flex-wrap:wrap;gap:4px 6px}
+  .spd .board .gstars small{order:3;flex-basis:100%}
+  .spd .board .gcard:nth-child(6n+1){transform:rotate(-1.5deg)}
+  .spd .board .gcard:nth-child(6n+2){transform:rotate(1deg) translateY(6px)}
+  .spd .board .gcard:nth-child(6n+3){transform:rotate(-.8deg) translateY(-3px)}
+  .spd .board .gcard:nth-child(6n+4){transform:rotate(1.5deg) translateY(4px)}
+  .spd .board .gcard:nth-child(6n+5){transform:rotate(-1deg)}
+  .spd .board .gcard:nth-child(6n){transform:rotate(.8deg) translateY(6px)}
+}
+/* hero for this page: video sits in it */
+.spd .fhero{position:relative;padding:84px 24px 56px;background:linear-gradient(180deg,rgba(11,18,32,.72) 0%,rgba(11,18,32,.55) 55%,rgba(11,18,32,.92) 100%),url(https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/hp-63.jpg) center 55%/cover no-repeat}
+.spd .fhero .crest{position:absolute;top:18px;left:22px;height:48px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.spd .fhero h1{max-width:22ch}
+.spd .vsl{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05080f;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.spd .vsl iframe,.spd .vsl video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.spd .vun{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;cursor:pointer;background:rgba(11,18,32,.18);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.spd .vun span{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:99px;padding:15px 22px;font:700 13px/1 var(--h);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.spd .vun i{width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4V5z' fill='white'/%3E%3Cpath d='M16 9l6 6M22 9l-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.spd .vun[hidden]{display:none}
+.spd .vplay{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;cursor:pointer;display:grid;place-items:center;gap:0;color:#fff;background:linear-gradient(180deg,rgba(11,18,32,.35),rgba(11,18,32,.75)),url(https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/owner-landon.jpg) center 22%/cover no-repeat;font:700 12px/1 var(--h);letter-spacing:.16em;text-transform:uppercase}
+.spd .vplay i{width:76px;height:76px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.spd .vplay i::before{content:'';border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.spd .vplay span{position:absolute;left:0;right:0;bottom:16px;text-align:center;opacity:.9}
+
+/* three steps */
+.spd .how{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;counter-reset:how}
+.spd .how li{counter-increment:how;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 20px;display:grid;gap:8px;align-content:start}
+.spd .how li::before{content:counter(how);width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:800 15px/34px var(--h);text-align:center}
+.spd .how b{font:800 17px/1.25 var(--h);color:var(--navy)}
+.spd .how p{font-size:15px;color:var(--soft)}
+
+/* the form */
+.spd .fsec{background:var(--bg2);padding:64px 24px 72px;scroll-margin-top:12px}
+.spd .fcard{max-width:620px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(11,18,32,.10);padding:28px 28px 30px}
+.spd .fprog{display:flex;gap:6px;margin:0 0 18px}
+.spd .fprog i{flex:1;height:5px;border-radius:99px;background:var(--line);transition:background .3s ease}
+.spd .fprog i.on{background:var(--blue)}
+.spd .fstepn{font:700 11px/1 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.spd .fcard h2{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.15 var(--h);letter-spacing:-.01em;color:var(--navy);margin:0 0 6px}
+.spd .fnote{font-size:14.5px;color:var(--soft);margin:0 0 18px}
+.spd .fstep{display:none}
+.spd .fstep.on{display:block;animation:swUp .35s cubic-bezier(.2,.7,.2,1) both}
+.spd .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spd .frow.three{grid-template-columns:.8fr 1.2fr 1.2fr}
+.spd .ff{display:grid;gap:6px;margin:0 0 14px;min-width:0}
+.spd .ff>span{font:600 13px/1.2 var(--b);color:var(--navy)}
+.spd .ff>span em{font-style:normal;font-weight:400;color:var(--muted)}
+.spd .ff input,.spd .ff select{width:100%;min-width:0;height:52px;margin:0;border:1.5px solid #d5dbe3;border-radius:10px;padding:0 14px;font:400 16px/1.2 var(--b);color:var(--navy);background:#fff;-webkit-appearance:none;appearance:none;box-shadow:none;outline:0}
+.spd .ff select{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234a5568' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center/12px no-repeat}
+.spd .ff textarea{width:100%;min-width:0;min-height:96px;margin:0;border:1.5px solid #d5dbe3;border-radius:10px;padding:12px 14px;font:400 16px/1.45 var(--b);color:var(--navy);background:#fff;-webkit-appearance:none;appearance:none;box-shadow:none;outline:0;resize:vertical;display:block}
+.spd .ff textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,143,196,.18)}
+.spd .ff input:focus,.spd .ff select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,143,196,.18)}
+.spd .ff.bad input,.spd .ff.bad select{border-color:#d64545}
+.spd .ferr{display:none;font-size:13px;color:#c53030;margin:-6px 0 12px}
+.spd .ferr.on{display:block}
+.spd .fchk{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--soft);cursor:pointer}
+.spd .fchk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.spd .fchk.bad{color:#c53030}
+.spd .fchk.bad input{outline:2px solid #d64545;outline-offset:2px}
+.spd .fchk a{color:var(--blue);font-weight:600}
+.spd .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.spd .chips label{position:relative;cursor:pointer}
+.spd .chips input{position:absolute;opacity:0;width:0;height:0}
+.spd .chips span{display:block;border:1.5px solid #d5dbe3;border-radius:99px;padding:12px 16px;font:600 14px/1 var(--b);color:var(--navy);background:#fff}
+.spd .chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.spd .chips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.spd .fbig{font:800 19px/1.2 var(--h);color:var(--navy);margin:10px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.spd .ff select:disabled{background-color:#f3f5f8;color:var(--muted);opacity:1}
+.spd .fprice{border:1.5px solid var(--blue);background:var(--blue-bg);border-radius:12px;padding:14px 14px 2px;margin:14px 0 4px}
+.spd .fprice.draft{border-style:dashed;border-color:#c98a1a;background:#fff8e6}
+.spd .fpr{font:600 15.5px/1.45 var(--b);color:var(--navy);margin:0 0 12px}
+.spd .fpr b{font:800 17px var(--h)}
+.spd [hidden]{display:none!important}
+.spd .flabel{font:600 13px/1.2 var(--b);color:var(--navy);margin:0 0 8px}
+.spd .lvo{border:1.5px solid #d5dbe3;border-radius:12px;margin:0 0 10px;background:#fff;overflow:hidden}
+.spd .lvo.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,143,196,.18)}
+.spd .lvpick{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;min-height:64px}
+.spd .lvpick input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.spd .lvb{flex:none;font:800 12px/1 var(--h);letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border-radius:8px;white-space:nowrap}
+.spd .lvt{display:grid;gap:2px;min-width:0}
+.spd .lvt b{font:700 15px/1.25 var(--h);color:var(--navy)}
+.spd .lvt small{font-size:13.5px;line-height:1.4;color:var(--soft)}
+.spd .lvo details{border-top:1px solid var(--line)}
+.spd .lvo summary{cursor:pointer;padding:11px 14px;font:600 13px/1.2 var(--b);color:var(--blue);list-style:none}
+.spd .lvo summary::-webkit-details-marker{display:none}
+.spd .lvo summary::after{content:' +'}
+.spd .lvo details[open] summary::after{content:' \2212'}
+.spd .lvmore{padding:0 14px 14px;display:grid;gap:6px}
+.spd .lvmore h4{font:700 11px/1 var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:6px 0 0}
+.spd .lvmore p{font-size:13.5px;color:var(--soft)}
+.spd .lvmore img{width:100%;max-width:320px;height:auto;margin:8px auto 0;display:block;border-radius:8px;border:1px solid var(--line)}
+.spd .ftest{display:block;width:100%;margin:0 0 16px;padding:12px;border:1.5px dashed #c98a1a;border-radius:10px;background:#fff8e6;color:#8a5a00;font:700 13px/1.2 var(--b);cursor:pointer}
+.spd .fveh{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1.5px solid #d5dbe3;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.spd .fveh b{display:block;font:700 15px/1.3 var(--h);color:var(--navy)}
+.spd .fveh small{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+.spd .fvact{display:flex;gap:4px;flex:none}
+.spd .fvact button{border:0;background:none;margin:0;padding:10px 8px;font:600 13px/1 var(--b);color:var(--blue);cursor:pointer}
+.spd .fadd{display:block;width:100%;margin:0 0 6px;padding:15px;border:1.5px dashed var(--blue);border-radius:12px;background:#fff;color:var(--blue);font:700 14px/1 var(--b);cursor:pointer}
+.spd .lvlist+.fbig{margin-top:22px}
+.spd .fbig2{font:900 clamp(1.5rem,5vw,1.9rem)/1.1 var(--h);text-transform:uppercase;letter-spacing:.02em;color:var(--navy);margin:18px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.spd .lvgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spd .lvc{position:relative;border:2px solid #d5dbe3;border-radius:28px;background:#fff;overflow:hidden;min-width:0}
+.spd .lvc.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,143,196,.22)}
+.spd .lvcpick{display:block;cursor:pointer;padding:14px 14px 16px;text-align:center}
+.spd .lvcpick input{position:absolute;opacity:0;width:0;height:0}
+.spd .lvcpick .lvb{display:inline-block;float:left;margin:0 0 12px}
+.spd .lvcimg{clear:both;display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:var(--bg2)}
+.spd .lvcpick b{display:block;margin-top:12px;font:800 17px/1.2 var(--h);text-transform:uppercase;letter-spacing:.03em;color:var(--navy)}
+.spd .lvcpick input:focus-visible~b{text-decoration:underline}
+.spd .lvplus{position:absolute;top:8px;right:10px;width:44px;height:44px;border-radius:50%;border:0;margin:0;padding:0;background:var(--navy);color:#fff;font:700 24px/1 var(--h);cursor:pointer}
+.spd .lvns{grid-column:1 / -1;display:flex;gap:12px;align-items:center;border:2px solid #d5dbe3;border-radius:99px;padding:14px 18px;cursor:pointer;font:600 14.5px/1.3 var(--b);color:var(--navy)}
+.spd .lvns input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.spd .lvns.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,143,196,.22)}
+.spdpop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,18,32,.72);font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.spdpop *{box-sizing:border-box}
+.spdpop .pc{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:spdpop .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes spdpop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.spdpop .ph{display:flex;align-items:center;gap:10px;padding:14px 64px 12px 18px;border-bottom:1px solid #e8ecf0}
+.spdpop .ptag{font:800 12px/1 'Montserrat',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border-radius:8px;white-space:nowrap}
+.spdpop .pt{font:800 19px/1.15 'Montserrat',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#0b1220;margin:0}
+.spdpop .px{position:absolute;top:8px;right:10px;width:46px;height:46px;border-radius:50%;border:0;margin:0;padding:0;background:#0b1220;color:#fff;font:400 26px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+.spdpop .pb{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 18px 6px}
+.spdpop .ps{font:500 17px/1.5 'Inter',system-ui,sans-serif;color:#0b1220;margin:0 0 14px}
+.spdpop .pb img{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 10px;background:#f7f8fa}
+.spdpop .pf{padding:12px 18px 16px;border-top:1px solid #e8ecf0}
+.spdpop .pk{display:block;width:100%;height:54px;border:0;border-radius:99px;margin:0;cursor:pointer;background:#3b8fc4;color:#fff;font:700 13px/1 'Montserrat',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.spd .fguide{font-size:14px;line-height:1.5;color:var(--soft);margin:18px 0 6px;padding:14px 16px;background:var(--bg2);border-radius:12px}
+.pac-container{z-index:2147483001!important;font-family:'Inter',system-ui,sans-serif;border-radius:10px;margin-top:4px}
+.pac-item{padding:8px 12px;font-size:15px;cursor:pointer}
+.spd .fcard,.spd .fcard *{cursor:auto}
+.spd .fcard input:not([type=checkbox]):not([type=radio]):not([type=file]),.spd .fcard textarea{cursor:text}
+.spd .fcard select,.spd .fcard button,.spd .fcard label,.spd .fcard label *,.spd .fcard summary,.spd .fcard a,.spd .fcard input[type=checkbox],.spd .fcard input[type=radio],.spd .lvc,.spd .lvc *,.spd .lvns,.spd .lvns *,.spd .chips span{cursor:pointer}
+.spd .fcard select:disabled,.spd .fcard button:disabled{cursor:not-allowed}
+.spd .fcard label.ff,.spd .fcard label.ff>span{cursor:default}
+.spdpop,.spdpop *{cursor:auto}
+.spdpop button{cursor:pointer}
+.spd .ytsec .btns.mid{margin-top:0}
+.spd .fnav{display:flex;gap:12px;align-items:center;margin-top:8px}
+.spd .fnext{flex:1;height:56px;border:0;border-radius:99px;margin:0;cursor:pointer;background:var(--blue);color:#fff;font:700 13px/1 var(--h);letter-spacing:.16em;text-transform:uppercase}
+.spd .fnext:hover{filter:brightness(1.07)}
+.spd .fback{flex:none;height:56px;padding:0 18px;border:0;margin:0;background:none;cursor:pointer;font:600 14px/1 var(--b);color:var(--soft)}
+.spd .ffine{font-size:12.5px;color:var(--muted);text-align:center;margin:14px 0 0}
+.spd .fdone{text-align:center;padding:14px 0 6px}
+.spd .fdone .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/38px no-repeat}
+@keyframes spdTick{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){.spd .fdone.on .tick{animation:spdTick .45s cubic-bezier(.2,.7,.2,1) both}}
+.spd .fnext:active,.spd .fadd:active,.spd .lvc:active{transform:scale(.985)}
+.spd .fnext:disabled{opacity:.7;cursor:default}
+.spd .fdone a{color:var(--blue);font-weight:700}
+.spd .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* footer */
+.spd .foot{background:var(--footer);color:rgba(255,255,255,.7);padding:56px 40px 28px}
+.spd .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;max-width:1180px;margin:0 auto 30px}
+.spd .fcols>div{display:grid;gap:8px;align-content:start;min-width:0}
+.spd .fbrand img{height:48px;width:auto;display:block}
+.spd .fbrand p{font-size:13.5px;max-width:34ch;color:rgba(255,255,255,.7)}
+.spd .fbrand .frate{color:#fff}
+.spd .foot h4{margin:0 0 4px;font:700 10.5px var(--h);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.spd .foot a{color:rgba(255,255,255,.7);font-size:13.5px;overflow-wrap:anywhere}
+.spd .foot a:hover{color:#fff}
+.spd .fsm{font-size:12.5px}
+.spd .copy{text-align:center;font-size:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
+
+
+.spd .foot.slim .fcols{grid-template-columns:1.6fr 1fr}
+
+@media (max-width:900px){
+  .spd .hero{padding:84px 18px 56px}
+  .spd .fhero{padding:76px 16px 44px;background-position:center 30%}
+  .spd .hero h1,.spd .pbh{font-size:clamp(1.65rem,8vw,2.05rem)}
+  .spd .hero .sub{font-size:16.5px}
+  .spd .btns{flex-direction:column;width:100%}
+  .spd .btns a{text-align:center}
+  .spd .pbanner{padding:72px 18px 60px}
+  .spd .sec{padding:48px 18px}
+  .spd .snips{padding:40px 18px 48px}
+  .spd .snl{grid-template-columns:1fr}
+  .spd .gcards{grid-template-columns:1fr;max-width:560px}
+  .spd .t0,.spd .t1,.spd .t2{transform:none}
+  .spd .how{grid-template-columns:1fr;max-width:560px}
+  .spd .foot{padding:48px 18px 24px}
+}
+@media (max-width:600px){
+  .spd .fhero .crest{top:14px;left:16px;height:42px}
+  .spd .vsl{border-radius:10px}
+  .spd .vplay i{width:62px;height:62px}
+  .spd .fsec{padding:36px 12px 48px}
+  .spd .fcard{padding:22px 16px 24px;border-radius:14px}
+  .spd .lvgrid{grid-template-columns:1fr}
+  .spd .frow.three{grid-template-columns:1fr 1fr}
+  .spd .frow.three .ff:last-child{grid-column:1 / -1}
+  .spd .foot.slim .fcols{grid-template-columns:1fr}
+  .spd .foot a{padding:7px 0;display:inline-block}
+}
+@media (max-width:380px){
+  .spd .frow{grid-template-columns:1fr}
+}
+/* motion: hero rises in on load, sections reveal on scroll (sitewire.js), buttons lift, crest tilts */
+@keyframes swUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.spd .hero>*{animation:swUp .8s cubic-bezier(.2,.7,.2,1) both}
+.spd .hero>*:nth-child(2){animation-delay:.09s}.spd .hero>*:nth-child(3){animation-delay:.18s}.spd .hero>*:nth-child(4){animation-delay:.27s}.spd .hero>*:nth-child(5){animation-delay:.36s}.spd .hero>*:nth-child(n+6){animation-delay:.45s}
+.spd .sw-rv{opacity:0;transform:translateY(18px)}
+.spd .sw-rv.sw-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--swd,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--swd,0ms)}
+.spd .cta{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,filter .25s ease}
+.spd .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(59,143,196,.35)}
+.spd .cta:active{transform:translateY(0);box-shadow:none}
+.spd .pcard,.spd .srow{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.spd img[src*="/img/logo"]{transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .5s ease;transform-origin:50% 60%}
+.spd img[src*="/img/logo"]:hover,.spd a:hover>img[src*="/img/logo"]{transform:translateY(-4px) rotate(-8deg) scale(1.08);filter:drop-shadow(0 8px 14px rgba(59,143,196,.45))}
+}
+/* rating dot: Montserrat's period sits wide, pull the digits in around it */
+.spd .sw-dot{margin:0 -.06em}
+
+.spd .sw-dot{margin:0 -.06em}
+/* full bleed: break out of the GHL row so the page runs edge to edge */
+.spd[class*=" spd-"]{width:calc(100vw - var(--sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--sbw,0px) / 2)!important;margin-right:0!important}
+</style>
+
+<div class="spd spd-fulldetail">
+
+<section class="hero fhero">
+  <img class="crest" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/logo.png" width="200" height="147" alt="Shelton's Premium Detail">
+  <h1>Embarrassed to give someone a ride?</h1>
+  <p class="sub">Watch this first. Then tell us about your vehicle and we'll call you.</p>
+  <div class="vsl" data-video=""><button class="vplay" type="button" aria-label="Play the video"><i></i><span>Watch the video</span></button></div>
+  <div class="btns"><a class="cta big" href="#start">Get started</a></div>
+  <div class="rating"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span class="stars">★★★★★</span><b data-live="rating">5<span class="sw-dot">.</span>0</b><span class="sep">|</span><span><span data-live="reviews">86</span> reviews</span></div>
+</section>
+
+<section class="fsec" id="start">
+  <form class="fcard" data-endpoint="https://iris-lead-relay-173264348499.us-central1.run.app/form" data-test="" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" data-vehicles="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/" data-price-set='{"0":{"Coupe/Sedan":200,"Small/Midsize Suv":210,"Truck/Large Suv":220},"1":{"Coupe/Sedan":300,"Small/Midsize Suv":320,"Truck/Large Suv":340},"2":{"Coupe/Sedan":350,"Small/Midsize Suv":370,"Truck/Large Suv":390},"3":{"Coupe/Sedan":780,"Small/Midsize Suv":800,"Truck/Large Suv":820}}' data-price-interior-share="0.6" data-price-spread='{"0":80,"1":80,"2":100,"3":350}' novalidate>
+    <button class="ftest" type="button" hidden>Fill test answers</button>
+    <div class="fprog" aria-hidden="true" hidden><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="fstep on" data-step="1">
+      <h2>Who should we call?</h2>
+      <p class="fnote">Takes about a minute.</p>
+      <div class="frow">
+        <label class="ff"><span>First name</span><input name="first_name" autocomplete="given-name" autocapitalize="words" required></label>
+        <label class="ff"><span>Last name</span><input name="last_name" autocomplete="family-name" autocapitalize="words"></label>
+      </div>
+      <label class="ff"><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(903) 555-0123" required></label>
+      <label class="ff"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required></label>
+      <label class="fchk fsms"><input type="checkbox" name="sms_consent" value="yes" required><span>Text me about my appointment. Message and data rates may apply. Reply STOP to opt out. <a href="/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+      <label class="fchk"><input type="checkbox" name="newsletter" value="yes"><span>Join our newsletter. Tips and tricks for keeping your vehicle clean, and how the business is going.</span></label>
+      <p class="ferr" role="alert"></p>
+      <div class="fnav"><button class="fnext" type="button" data-act="next">Next</button></div>
+    </div>
+
+    <div class="fstep" data-step="2">
+      <p class="fstepn">Step 2 of 4</p>
+      <h2 class="fvh" style="margin-bottom:14px">Where is it, and what is it?</h2>
+      <div class="faddr">
+        <label class="ff"><span>Address <em>(to make sure you're within our service area)</em></span><input name="address" autocomplete="street-address" required></label>
+        <label class="ff"><span>Zip code</span><input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]*" required></label>
+      </div>
+      <p class="fbig fvn">Vehicle</p>
+      <label class="ff"><span>Year</span><select name="vehicle_year" required><option value="">Pick the year</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option></select></label>
+      <label class="ff"><span>Make</span><select name="vehicle_make" required disabled><option value="">Pick the year first</option></select></label>
+      <label class="ff"><span>Model</span><select name="vehicle_model" required disabled><option value="">Pick the make first</option></select></label>
+      <label class="ff"><span>Trim</span><select name="vehicle_trim" disabled><option value="">Pick the model first</option></select></label>
+      <div class="fsize" hidden>
+        <p class="flabel">Size</p>
+        <div class="chips">
+          <label><input type="radio" name="vehicle_size" value="Coupe/Sedan"><span>Car</span></label>
+          <label><input type="radio" name="vehicle_size" value="Small/Midsize Suv"><span>Small or midsize SUV</span></label>
+          <label><input type="radio" name="vehicle_size" value="Truck/Large Suv"><span>Truck or large SUV</span></label>
+        </div>
+      </div>
+      <p class="ferr" role="alert"></p>
+      <div class="fnav"><button class="fback" type="button" data-act="back">Back</button><button class="fnext" type="button" data-act="next">Next</button></div>
+    </div>
+
+    <div class="fstep" data-step="3">
+      <p class="fstepn">Step 3 of 4</p>
+      <h2>Condition guide</h2>
+      <p class="fnote">Pick the one that looks like yours. Tap + to see more.</p>
+      <p class="fbig2">Exterior</p>
+      <div class="lvgrid" data-side="ext">
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_ext" value="0"><span class="lvb" style="background:var(--blue-l);color:#0b1220">Level 0</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-0-ext-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-0-ext-main.jpg" alt="Level 0 exterior example"><b>Maintenance</b></label>
+          <button class="lvplus" type="button" data-more="ext-0" aria-label="More about Level 0">+</button>
+        </div>
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_ext" value="1"><span class="lvb" style="background:var(--blue);color:#fff">Level 1</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-1-ext-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-1-ext-main.jpg" alt="Level 1 exterior example"><b>Average</b></label>
+          <button class="lvplus" type="button" data-more="ext-1" aria-label="More about Level 1">+</button>
+        </div>
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_ext" value="2"><span class="lvb" style="background:#1f5a85;color:#fff">Level 2</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-2-ext-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-2-ext-main.jpg" alt="Level 2 exterior example"><b>Reset</b></label>
+          <button class="lvplus" type="button" data-more="ext-2" aria-label="More about Level 2">+</button>
+        </div>
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_ext" value="3"><span class="lvb" style="background:#030407;color:#fff">Level 3</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-3-ext-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-3-ext-main.jpg" alt="Level 3 exterior example"><b>Restoration</b></label>
+          <button class="lvplus" type="button" data-more="ext-3" aria-label="More about Level 3">+</button>
+        </div>
+        <label class="lvns"><input type="radio" name="cond_ext" value="not sure"><span>Not sure. We'll sort it out on the call.</span></label>
+      </div>
+      <p class="fbig2">Interior</p>
+      <div class="lvgrid" data-side="int">
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_int" value="0"><span class="lvb" style="background:var(--blue-l);color:#0b1220">Level 0</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-0-int-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-0-int-main.jpg" alt="Level 0 interior example"><b>Maintenance</b></label>
+          <button class="lvplus" type="button" data-more="int-0" aria-label="More about Level 0">+</button>
+        </div>
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_int" value="1"><span class="lvb" style="background:var(--blue);color:#fff">Level 1</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-1-int-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-1-int-main.jpg" alt="Level 1 interior example"><b>Average</b></label>
+          <button class="lvplus" type="button" data-more="int-1" aria-label="More about Level 1">+</button>
+        </div>
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_int" value="2"><span class="lvb" style="background:#1f5a85;color:#fff">Level 2</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-2-int-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-2-int-main.jpg" alt="Level 2 interior example"><b>Reset</b></label>
+          <button class="lvplus" type="button" data-more="int-2" aria-label="More about Level 2">+</button>
+        </div>
+        <div class="lvc">
+          <label class="lvcpick"><input type="radio" name="cond_int" value="3"><span class="lvb" style="background:#030407;color:#fff">Level 3</span><img class="lvcimg" loading="lazy" width="960" height="600" data-photo="level-3-int-main" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/level-3-int-main.jpg" alt="Level 3 interior example"><b>Restoration</b></label>
+          <button class="lvplus" type="button" data-more="int-3" aria-label="More about Level 3">+</button>
+        </div>
+        <label class="lvns"><input type="radio" name="cond_int" value="not sure"><span>Not sure. We'll sort it out on the call.</span></label>
+      </div>
+      <p class="fguide">These are not different packages, just the condition your vehicle is in right now. No matter where it's at, they all get brought back to our standard. The only difference is the time, effort and cost.</p>
+      <p class="ferr" role="alert"></p>
+      <div class="fnav"><button class="fback" type="button" data-act="back">Back</button><button class="fnext" type="button" data-act="next">Next</button></div>
+    </div>
+
+    <div class="fstep" data-step="4">
+      <p class="fstepn">Step 4 of 4</p>
+      <h2 style="margin-bottom:14px">Last thing</h2>
+      <div class="fvlist"></div>
+      <button class="fadd" type="button" data-act="add">+ Add another vehicle</button>
+      <div class="fprice" hidden>
+        <p class="fpr"></p>
+      </div>
+      <label class="ff" style="margin-top:18px"><span>When do you want it done?</span><select name="timing"><option value="">Pick one</option><option>As soon as possible</option><option>Within two weeks</option><option>This month</option><option>Just looking</option></select></label>
+      <label class="ff"><span>Anything we should know about before the call? <em>(a unique case?)</em></span><textarea name="notes" rows="3" autocapitalize="sentences"></textarea></label>
+      <p class="ferr" role="alert"></p>
+      <div class="fnav"><button class="fback" type="button" data-act="back">Back</button><button class="fnext" type="submit">Submit</button></div>
+    </div>
+
+    <div class="fstep fdone" data-step="5" tabindex="-1">
+      <div class="tick" aria-hidden="true"></div>
+      <h2>We will call you shortly<span class="fname"></span></h2>
+      <p class="fnote" style="margin-top:10px">The call comes from <a href="tel:+14302721405">(430) 272-1405</a>. Save it so you know it's us.</p>
+    </div>
+
+    <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </form>
+</section>
+
+<section class="sec">
+  <div class="sechead"><h2>How it works</h2></div>
+  <ol class="how">
+    <li><b>Tell us about your vehicle</b><p>The form above. About a minute.</p></li>
+    <li><b>We call you</b><p>We answer your questions and get you on the schedule.</p></li>
+    <li><b>We come to your driveway</b><p>We bring the equipment. We need your spigot and an outlet.</p></li>
+  </ol>
+</section>
+
+<section class="sec alt">
+  <div class="sechead"><h2><span data-live="reviews">86</span> five-star reviews on Google.</h2></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="spd-g-maint" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></symbol></svg>
+  <div class="gcards board">
+<div class="gcard s0"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-estella.png" alt=""><div><b>Estella Lyon</b><small>Lexus LC 500</small></div></div><div class="gstars"><span>★★★★★</span><small>June 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Landon was very thorough in cleaning my Lexus LC500. <mark>It looks like new and really shines.</mark> I recommend him to everyone!</p></div>
+<div class="gcard s1"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-david.png" alt=""><div><b>David D</b><small>Two cars</small></div></div><div class="gstars"><span>★★★★★</span><small>June 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Just found Sheltons Premium Detail. Landon just finished our 2 cars. <mark>They haven't been this clean since I purchased them.</mark> I highly recommend Landon and his crew.</p><img loading="lazy" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/david-photo.jpg" alt=""></div>
+<div class="gcard s2"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-ray.png" alt=""><div><b>Ray Lambert</b><small>Truck</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Shelton Premium Detail did an awesome job on my truck!!! <mark>It looks absolutely brand new again!</mark> You won't be disappointed!</p></div>
+<div class="gcard s3"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-lamon.png" alt=""><div><b>La Mon Chaney</b><small>Daily driver</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Great job, my car was soo dirty... <mark>looks like it rolled off the showroom floor!</mark> Thank you so much</p></div>
+<div class="gcard s4"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-kellie.png" alt=""><div><b>Kellie Miller</b><small>New car, new baby</small></div></div><div class="gstars"><span>★★★★★</span><small>June 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Amazing service. They were very accommodating to me being severely pregnant. <mark>The car looks newer than new</mark> and just in time for baby boy to arrive.</p></div>
+<div class="gcard s5"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-deana.png" alt=""><div><b>Deana Oldham</b><small>F-350 dually</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>We have a large F-350 dually and it was a mess. <mark>Our truck looks beautiful!</mark> And he was very professional and right on time! Will use again!</p></div>
+<div class="gcard s6"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-kristen.png" alt=""><div><b>Kristen Amato</b><small>Clay bar detail</small></div></div><div class="gstars"><span>★★★★★</span><small>March 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Excellent work! Attention to detail is on point. <mark>After the clay bar detail the car looked brand new.</mark></p></div>
+<div class="gcard s7"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-lanie.png" alt=""><div><b>Lanie Cheyenne</b><small>Husband's truck</small></div></div><div class="gstars"><span>★★★★★</span><small>March 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>He detailed my husband's truck this weekend and did an absolutely amazing job. <mark>Don't let his age fool you—his work speaks for itself!</mark> The truck looks incredible.</p></div>
+<div class="gcard s8"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-blaze.png" alt=""><div><b>Blaze Singleton</b><small>Truck</small></div></div><div class="gstars"><span>★★★★★</span><small>February 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Awesome work. <mark>Worth the price.</mark> I was shocked how good my truck looked!</p></div>
+<div class="gcard s9"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-mark.png" alt=""><div><b>Mark Watson</b><small>Truck</small></div></div><div class="gstars"><span>★★★★★</span><small>March 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Landon did an awesome job. <mark>The truck looks like new.</mark> Highly recommend!</p></div>
+<div class="gcard s10"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-jim.png" alt=""><div><b>Jim Brown</b><small>RAV4, second visit</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p><mark>2nd great job for us</mark> the wife RAV4 this time. Very well mannered and very professional great young man !!</p></div>
+<div class="gcard s11"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-brenda.png" alt=""><div><b>Brenda</b><small>Husband's truck</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Thank you so much for coming by and detailing my husbands truck. He's very OCD! <mark>I recommend Shelton Premium Detail for your vehicle to look brand spanking new!!</mark></p></div>
+<div class="gcard s12"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-adriana.png" alt=""><div><b>Adriana Mcgee</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>January 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Great customer service. Nice respectable people who did an amazing job. <mark>I will be using their detailing services from now on</mark></p></div>
+<div class="gcard s13"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-rayotten.png" alt=""><div><b>Ray Otten</b><small>Corvette ZR1</small></div></div><div class="gstars"><span>★★★★★</span><small>February 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Very happy with the team from Shelton's Detail. <mark>They went beyond a great job by caring and commitment to their trade.</mark> They will be my go to for detailing.</p></div>
+<div class="gcard s14"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-tray.png" alt=""><div><b>Tray Simmons</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Did a great job. <mark>Went over what he was going to do before doing everything.</mark></p></div>
+<div class="gcard s15"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-yoali.png" alt=""><div><b>Yoali Aguilar</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>March 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p><mark>We were super pleased with their services.</mark> Would definitely recommend!!!!!</p></div>
+<div class="gcard s16"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-william.png" alt=""><div><b>William Willard</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>February 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Awesome job and <mark>dedicated to customer satisfaction.</mark> Definitely recommend to anyone wanting a detail</p></div>
+<div class="gcard s17"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-carsyn.png" alt=""><div><b>Carsyn Rhea</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>January 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>Great cleaning quality, <mark>didn't leave a speck of dust behind.</mark> I recommend heavily</p></div>
+<div class="gcard s18"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-brandy.png" alt=""><div><b>Brandy Coogler</b><small>Boat</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p>We couldn't be happier with the job on our boat! <mark>He paid attention to every little detail.</mark> You can tell he takes pride in his work.</p></div>
+<div class="gcard s19"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-suzann.png" alt=""><div><b>Suzann Brown</b><small>Old truck</small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p><mark>He made an old truck look much newer!</mark></p></div>
+<div class="gcard s20"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-zachary.png" alt=""><div><b>Zachary Willcutt</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>April 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p><mark>Great job, excellent service.</mark></p></div>
+<div class="gcard s21"><div class="ghead"><img loading="lazy" class="gav" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/av-james.png" alt=""><div><b>James Lumen</b><small></small></div></div><div class="gstars"><span>★★★★★</span><small>August 2026</small><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><use href="#spd-g-maint"/></svg></div><p><mark>Great job and truly a nice guy</mark> great to do business with</p></div></div>
+</section>
+
+<section class="sec ytsec" data-youtube="" hidden>
+  <div class="sechead"><h2>Not convinced we're the best in the area?</h2></div>
+  <div class="btns mid"><a class="cta big ytlink" href="#" target="_blank" rel="noopener">Try our YouTube</a></div>
+</section>
+
+<section class="hero photo pbanner" style="background-image:linear-gradient(180deg,rgba(11,18,32,.72) 0%,rgba(11,18,32,.55) 55%,rgba(11,18,32,.92) 100%),url(https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/hp-63.jpg)">
+  <h2 class="pbh">Ready to bring it back?</h2>
+  <div class="btns"><a class="cta big" href="#start">Get started</a></div>
+  <div class="rating"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span class="stars">★★★★★</span><b data-live="rating">5<span class="sw-dot">.</span>0</b><span class="sep">|</span><span><span data-live="reviews">86</span> reviews</span></div>
+</section>
+
+<footer class="foot slim">
+  <div class="fcols">
+    <div class="fbrand"><img src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/logo.png" width="200" height="147" alt="Shelton's crest" loading="lazy"><p>Cedar Creek Lake's highest-rated mobile detailer. We come to your driveway across East Texas.</p><p class="frate">★★★★★ <span data-live="rating">5<span class="sw-dot">.</span>0</span> · <span data-live="reviews">86</span> Google reviews</p></div>
+    <div class="freach"><h4>Reach us</h4><a href="tel:+14302721405">(430) 272-1405</a><a href="/privacypolicy">Privacy Policy</a><p class="fsm">Mobile across Henderson County and Cedar Creek Lake.</p></div>
+  </div>
+  <p class="copy">© 2026 Shelton's Premium Detail · Cedar Creek Lake, TX</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.currentScript&&document.currentScript.previousElementSibling;
+  if(!root||!root.classList||!root.classList.contains('spd'))root=document.querySelector('.spd.spd-fulldetail');
+  if(!root)return;
+  var form=root.querySelector('form.fcard'),KEY='spd-fd-form2';
+  function $(s,c){return (c||root).querySelector(s);}
+  function $$(s,c){return [].slice.call((c||root).querySelectorAll(s));}
+  function F(n){return form.elements[n];}
+  function radio(n){var r=$('[name="'+n+'"]:checked',form);return r?r.value:'';}
+  function setRadio(n,v){$$('[name="'+n+'"]',form).forEach(function(r){r.checked=(v!==''&&r.value===String(v));});}
+
+  // ---- tracking: one event per step reached, so the drop-off between steps can be read in Google Analytics ----
+  // fd_view > fd_video_play > fd_video_25/50/75/100 > fd_form_start > fd_step1_contact > fd_step2_vehicle
+  // > fd_step3_condition > fd_submit. fd_exit fires when they leave, carrying the last step they reached.
+  var reached='view',sent={},done=false;
+  function track(name,extra,once){
+    if(testing)return;if(once){if(sent[name])return;sent[name]=1;}
+    var p={funnel:'full-detail'};for(var k in (extra||{}))p[k]=extra[k];
+    try{window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event',name,p);}catch(x){}
+    try{if(window.fbq)fbq('trackCustom',name,p);}catch(x){}
+  }
+  function reach(step,name,extra){reached=step;track(name,extra,true);}
+  function leaving(){if(done||sent.fd_exit)return;sent.fd_exit=1;if(testing)return;
+    try{window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event','fd_exit',{funnel:'full-detail',last_step:reached,transport_type:'beacon'});}catch(x){}}
+  addEventListener('pagehide',leaving);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leaving();else delete sent.fd_exit;});
+
+  // on the live site the jump is smoothed; inside a preview frame the plain link does the work
+  function toForm(e){
+    var t=$('#start'),framed=false;try{framed=window.top!==window.self;}catch(x){framed=true;}
+    if(framed){try{t.scrollIntoView();}catch(x){}return;}
+    if(e)e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $$('a[href="#start"]').forEach(function(a){a.addEventListener('click',function(e){track('fd_cta_click',{},true);toForm(e);});});
+
+  // the video starts by itself, muted, the moment the page loads; one tap unmutes it and starts it over
+  $$('.vsl').forEach(function(v){
+    var b=$('.vplay',v),u=(v.getAttribute('data-video')||'').trim();
+    if(!u){$('span',b).textContent='Video coming soon';b.addEventListener('click',function(){toForm();});return;}
+    var m,el,kind='frame',heard=false;
+    if(/\.(mp4|webm|mov)(\?|$)/i.test(u)){
+      kind='file';el=document.createElement('video');el.muted=true;el.defaultMuted=true;el.autoplay=true;el.loop=true;el.preload='auto';
+      el.setAttribute('muted','');el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.src=u;
+      el.addEventListener('timeupdate',function(){if(!heard||!el.duration)return;var q=el.currentTime/el.duration;[25,50,75].forEach(function(n){if(q>=n/100)reach('video_'+n,'fd_video_'+n);});});
+      el.addEventListener('ended',function(){if(heard)reach('video_100','fd_video_100');});
+    }else{
+      if((m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/))){kind='yt';u='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';}
+      else if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))){kind='vimeo';u='https://player.vimeo.com/video/'+m[1]+'?autoplay=1&muted=1&playsinline=1';}
+      el=document.createElement('iframe');el.src=u;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title="Shelton's Premium Detail video";
+    }
+    function post(o){try{el.contentWindow.postMessage(JSON.stringify(o),'*');}catch(x){}}
+    v.innerHTML='';v.appendChild(el);
+    if(kind==='file'){var pl=el.play();if(pl&&pl.catch)pl.catch(function(){});}
+    var un=document.createElement('button');un.type='button';un.className='vun';un.setAttribute('aria-label','Tap to unmute the video');
+    un.innerHTML='<span><i></i>Tap to unmute</span>';v.appendChild(un);
+    un.addEventListener('click',function(){
+      heard=true;reach('video_play','fd_video_play');sent.fd_video_play=1;
+      if(kind==='file'){el.loop=false;try{el.currentTime=0;}catch(x){}el.muted=false;el.controls=true;var p=el.play();if(p&&p.catch)p.catch(function(){});}
+      else if(kind==='yt'){post({event:'command',func:'seekTo',args:[0,true]});post({event:'command',func:'unMute',args:[]});post({event:'command',func:'setVolume',args:[100]});post({event:'command',func:'playVideo',args:[]});}
+      else if(kind==='vimeo'){post({method:'setCurrentTime',value:0});post({method:'setVolume',value:1});post({method:'play'});}
+      un.hidden=true;
+    });
+  });
+
+  // ---- state: the vehicles they've added, and which one is on screen ----
+  var vehs=[],cur=0,step=1,sentPartial=false,testing=false;
+  var SIZE={C:'Coupe/Sedan',S:'Small/Midsize Suv',T:'Truck/Large Suv'};
+  var LV={'0':'Level 0','1':'Level 1','2':'Level 2','3':'Level 3','not sure':'Not sure'};
+
+  // ---- vehicle: year -> make -> model -> trim, size comes with the model ----
+  var VEH=(form.getAttribute('data-vehicles')||'').trim(),vdata=null,vcache={};
+  var fsz=$('.fsize',form);
+  function opts(sel,first,list,other){
+    sel.innerHTML='';var o=document.createElement('option');o.value='';o.textContent=first;sel.appendChild(o);
+    list.forEach(function(v){var x=document.createElement('option');x.textContent=v;sel.appendChild(x);});
+    if(other){var z=document.createElement('option');z.value='__other';z.textContent=other;sel.appendChild(z);}
+  }
+  function typed(name,ph,req){ // swap a pick list for a typed field, same name
+    var el=F(name);if(el.tagName==='INPUT'){el.disabled=false;return el;}
+    var i=document.createElement('input');i.name=name;i.required=!!req;i.placeholder=ph;i.setAttribute('autocapitalize','words');i.setAttribute('autocomplete','off');
+    el.parentNode.replaceChild(i,el);return i;
+  }
+  function picked(name,first,req){ // and back to a pick list
+    var el=F(name);if(el.tagName==='SELECT')return el;
+    var s=document.createElement('select');s.name=name;s.required=!!req;el.parentNode.replaceChild(s,el);opts(s,first,[]);return s;
+  }
+  function setSize(code){setRadio('vehicle_size',code?SIZE[code]:'');fsz.hidden=!!code;}
+  function trimList(list){
+    if(list&&list.length){var t=picked('vehicle_trim','Pick the trim');t.disabled=false;opts(t,'Pick the trim',list,"Not sure, or mine isn't listed");}
+    else typed('vehicle_trim','Limited, XLT, Sport...');
+  }
+  function trimOff(msg){var t=picked('vehicle_trim',msg);opts(t,msg,[]);t.disabled=true;}
+  function noData(){vdata=null;typed('vehicle_make','Toyota',1);typed('vehicle_model','Tundra',1);typed('vehicle_trim','Limited, XLT, Sport...');setSize('');}
+  function onYear(){
+    var y=F('vehicle_year').value;
+    if(!y){var m=picked('vehicle_make','Pick the year first',1);opts(m,'Pick the year first',[]);m.disabled=true;var d=picked('vehicle_model','Pick the make first',1);opts(d,'Pick the make first',[]);d.disabled=true;trimOff('Pick the model first');return Promise.resolve();}
+    if(!VEH){noData();return Promise.resolve();}
+    var p=vcache[y]||(vcache[y]=fetch(VEH+y+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}));
+    return p.then(function(d){
+      if(F('vehicle_year').value!==y)return;vdata=d;
+      var m=picked('vehicle_make','Pick the make',1);m.disabled=false;opts(m,'Pick the make',Object.keys(d).sort(),"My make isn't listed");
+      var md=picked('vehicle_model','Pick the make first',1);opts(md,'Pick the make first',[]);md.disabled=true;
+      trimOff('Pick the model first');setSize('');fsz.hidden=true;
+    }).catch(function(){delete vcache[y];if(F('vehicle_year').value===y)noData();});
+  }
+  function onMake(){
+    var m=F('vehicle_make');if(m.tagName!=='SELECT'||!vdata)return;
+    if(m.value==='__other'){typed('vehicle_make','Make',1).focus();typed('vehicle_model','Model',1);typed('vehicle_trim','Limited, XLT, Sport...');setSize('');return;}
+    var md=picked('vehicle_model','Pick the model',1);trimOff('Pick the model first');
+    if(!m.value){md.disabled=true;opts(md,'Pick the make first',[]);return;}
+    md.disabled=false;opts(md,'Pick the model',Object.keys(vdata[m.value]||{}),"My model isn't listed");
+    setSize('');fsz.hidden=true;
+  }
+  function onModel(){
+    var m=F('vehicle_make'),md=F('vehicle_model');if(md.tagName!=='SELECT'||!vdata)return;
+    if(md.value==='__other'){typed('vehicle_model','Model',1).focus();typed('vehicle_trim','Limited, XLT, Sport...');setSize('');return;}
+    var rec=(vdata[m.value]||{})[md.value];
+    if(rec){setSize(rec[0]);trimList(rec[1]);}else{setSize('');fsz.hidden=true;trimOff('Pick the model first');}
+  }
+  function onTrim(){var t=F('vehicle_trim');if(t.tagName==='SELECT'&&t.value==='__other')typed('vehicle_trim','Type it, or leave it blank').focus();}
+
+  // read / write the vehicle that's on screen
+  function val(n){var v=F(n).value.trim();return v==='__other'?'':v;}
+  function readVeh(){return {year:val('vehicle_year'),make:val('vehicle_make'),model:val('vehicle_model'),trim:val('vehicle_trim'),size:radio('vehicle_size'),ext:radio('cond_ext'),int:radio('cond_int')};}
+  function writeVeh(v){
+    v=v||{};F('vehicle_year').value=v.year||'';setRadio('cond_ext',v.ext||'');setRadio('cond_int',v.int||'');paint();
+    return onYear().then(function(){
+      if(!v.year)return;
+      var m=F('vehicle_make');
+      if(m.tagName==='SELECT'){m.value=v.make||'';if(v.make&&m.value!==v.make){m.value='__other';onMake();F('vehicle_make').value=v.make;F('vehicle_model').value=v.model||'';}
+        else{onMake();var d=F('vehicle_model');d.value=v.model||'';if(v.model&&d.value!==v.model){d.value='__other';onModel();F('vehicle_model').value=v.model;}else onModel();}}
+      else{m.value=v.make||'';F('vehicle_model').value=v.model||'';}
+      var t=F('vehicle_trim');t.value=v.trim||'';if(v.trim&&t.value!==v.trim){t=typed('vehicle_trim','Limited, XLT, Sport...');t.value=v.trim;}
+      if(v.size&&!radio('vehicle_size')){setRadio('vehicle_size',v.size);}
+    });
+  }
+  function vname(v){return [v.year,v.make,v.model,v.trim].filter(Boolean).join(' ');}
+
+  // ---- condition cards: + opens the longer look; photos follow the vehicle's size when a set exists ----
+  var INFO={"ext": [{"n": "Maintenance", "s": "Has a sealant or coating on it. Well kept. Not driven very often. Garage kept, a weekend car, a pavement princess.", "c": 2}, {"n": "Average", "s": "Driven every day. Washed now and then. Has been detailed before. Goes through the car wash every now and then.", "c": 2}, {"n": "Reset", "s": "Hasn't been detailed in a couple of years, maybe ever. You have kids. Not completely clean, there's dirt in the cracks and crevices. It just needs a good reset, and you can take it from there.", "c": 2}, {"n": "Restoration", "s": "Heavy dirt, scratches, water spots, faded trim. It's lost its edge and it needs to come back.", "c": 2}], "int": [{"n": "Maintenance", "s": "Has a sealant or coating on it. Well kept. Not driven very often. Garage kept, a weekend car, a pavement princess.", "c": 3}, {"n": "Average", "s": "Driven every day. Washed now and then. Has been detailed before. Goes through the car wash every now and then.", "c": 3}, {"n": "Reset", "s": "Hasn't been detailed in a couple of years, maybe ever. You have kids. Not completely clean, there's dirt in the cracks and crevices. It just needs a good reset, and you can take it from there.", "c": 4}, {"n": "Restoration", "s": "Stains, pet hair, spills, strong odors. It's lost its edge and it needs to come back.", "c": 2}]};
+  var SETS={"C-0-ext":3,"C-0-int":3,"C-1-ext":3,"C-1-int":1,"C-2-ext":3,"C-2-int":3,"C-3-int":3,"S-0-ext":3,"S-0-int":3,"S-1-ext":3,"S-1-int":3,"S-2-ext":3,"S-2-int":3,"T-0-ext":3,"T-0-int":3,"T-1-ext":3,"T-1-int":3,"T-2-ext":3,"T-2-int":3,"T-3-int":3};
+  var WORDS={"S-2": "The family SUV. An Expedition, a Yukon, a Tahoe. You've got kids and it shows. It just needs a good reset, handled for you.", "T-2": "The truck you take pride in. You work out of town a lot and it gets pretty dirty. It just needs a good reset, and you can take it from there."}; // his customers' words, by vehicle type and level; anything not listed uses the level's own line
+  var IMG='https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/',PT=(form.getAttribute('data-photo-types')||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
+  var CODE={'Coupe/Sedan':'C','Small/Midsize Suv':'S','Truck/Large Suv':'T'};
+  function typ(){return CODE[radio('vehicle_size')]||'';}
+  function has(side,n){var t=typ();return t&&SETS[t+'-'+n+'-'+side]?t:'';} // his set for this type, level and side, if he gave one
+  function photos(){$$('.lvcimg',form).forEach(function(i){var k=i.getAttribute('data-photo').split('-'),t=has(k[2],k[1]),u=IMG+'level-'+k[1]+'-'+k[2]+(t?'-'+t:'')+'-main.jpg';if(i.getAttribute('src')!==u)i.src=u;});}
+  var TAG={'0':'background:#7fbce4;color:#0b1220','1':'background:#3b8fc4;color:#fff','2':'background:#1f5a85;color:#fff','3':'background:#030407;color:#fff'};
+  var pop=null,lastPlus=null;
+  function shut(){if(!pop)return;pop.hidden=true;if(pop.parentNode)pop.parentNode.removeChild(pop);pop=null;document.removeEventListener('keydown',popKeys);if(lastPlus)try{lastPlus.focus({preventScroll:true});}catch(x){}}
+  function popKeys(e){if(e.key==='Escape')shut();}
+  function more(key,btn){ // the pop-up in front of the cards
+    shut();lastPlus=btn||null;track('fd_level_popup',{which:key});
+    var k=key.split('-'),side=k[0],n=k[1],d=INFO[side][+n],t=has(side,n),x=t?'-'+t:'',cnt=t?SETS[t+'-'+n+'-'+side]:d.c,i;
+    pop=document.createElement('div');pop.className='spdpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
+    var h='<div class="pc"><div class="ph"><span class="ptag" style="'+TAG[n]+'">Level '+n+'</span><p class="pt"></p></div><button class="px" type="button" aria-label="Close">&times;</button><div class="pb"><p class="ps"></p>';
+    for(i=1;i<=cnt;i++)h+='<img loading="'+(i===1?'eager':'lazy')+'" alt="" src="'+IMG+'level-'+n+'-'+side+x+'-'+i+'.jpg">';
+    h+='</div><div class="pf"><button class="pk" type="button">That\'s mine</button></div></div>';
+    pop.innerHTML=h;$('.pt',pop).textContent=d.n+' · '+(side==='ext'?'Exterior':'Interior');$('.ps',pop).textContent=WORDS[typ()+'-'+n]||d.s;
+    pop.addEventListener('click',function(e){
+      if(e.target===pop||e.target.closest('.px')){shut();return;}
+      if(e.target.closest('.pk')){setRadio('cond_'+side,n);paint();save();shut();}
+    });
+    document.body.appendChild(pop);document.addEventListener('keydown',popKeys);$('.px',pop).focus({preventScroll:true});
+  }
+
+  // ---- price range: outside level + inside level, every vehicle added up ----
+  // The price. data-price-set holds his set prices: what a vehicle costs when BOTH sides are at that level
+  // (Level 0 through Level 3), by size. Level 0 here is this detail on a well-kept vehicle, NOT his
+  // recurring maintenance visits; those are priced elsewhere and are a different product.
+  // Each side is priced by its own level: the interior carries data-price-interior-share of that level's set
+  // price (0.6, since the interior is where the time goes), the exterior carries the rest, to the nearest $5.
+  // So Level 1 outside with Level 0 inside costs less than Level 1 on both, and both sides at one level
+  // always add back up to the set price exactly. The page says high first: high = the price + the spread
+  // for the worse level (data-price-spread).
+  var SETP={},SPREAD={},ISHARE=+(form.getAttribute('data-price-interior-share')||0.6)||0.6;
+  try{SETP=JSON.parse(form.getAttribute('data-price-set')||'{}');}catch(x){}
+  try{SPREAD=JSON.parse(form.getAttribute('data-price-spread')||'{}');}catch(x){}
+  function sides(level,size){var p=(SETP[level]||{})[size];if(typeof p!=='number')return null;var e=Math.round(p*(1-ISHARE)/5)*5;return {ext:e,int:p-e};}
+  function rangeFor(v){
+    if(v.ext==='not sure'||v.int==='not sure')return 'call';
+    var a=sides(v.ext,v.size),b=sides(v.int,v.size);if(!a||!b)return null;
+    var worst=Math.max(+v.ext,+v.int),low=a.ext+b.int;
+    v.extPrice=a.ext;v.intPrice=b.int;v.setPrice=low;
+    return [low,low+(SPREAD[worst]||0)];
+  }
+  function total(){
+    var lo=0,hi=0,state='ok',missing=[];
+    vehs.forEach(function(v){var r=rangeFor(v);
+      if(r==='call'){if(state==='ok')state='call';}
+      else if(!r){state='draft';missing.push(vname(v)+' (size not known)');}
+      else{lo+=r[0];hi+=r[1];}});
+    return {state:state,lo:lo,hi:hi,missing:missing};
+  }
+  function summary(){
+    var box=$('.fvlist',form);box.innerHTML='';
+    vehs.forEach(function(v,i){
+      var d=document.createElement('div');d.className='fveh';
+      var t=document.createElement('div');var b=document.createElement('b');b.textContent=vname(v)||'Vehicle '+(i+1);
+      var sm=document.createElement('small');sm.textContent='Exterior: '+LV[v.ext]+' · Interior: '+LV[v.int];t.appendChild(b);t.appendChild(sm);d.appendChild(t);
+      var a=document.createElement('span');a.className='fvact';
+      var e=document.createElement('button');e.type='button';e.textContent='Edit';e.setAttribute('data-edit',i);a.appendChild(e);
+      if(vehs.length>1){var x=document.createElement('button');x.type='button';x.textContent='Remove';x.setAttribute('data-remove',i);a.appendChild(x);}
+      d.appendChild(a);box.appendChild(d);
+    });
+    var pb=$('.fprice',form),t=$('.fpr',pb),r=total(),many=vehs.length>1;
+    pb.hidden=false;pb.classList.toggle('draft',r.state==='draft');
+    if(r.state==='ok')t.innerHTML="Based on what you've told us"+(many?', for all '+vehs.length+' vehicles':'')+", it's going to be between <b>$"+r.hi.toLocaleString()+'-$'+r.lo.toLocaleString()+'</b> to get it back to our standard.';
+    else if(r.state==='call')t.textContent="We'll go over the price on the call, once we know what shape it's in.";
+    else t.textContent='DRAFT: no price set yet for '+r.missing.join('; ')+'.';
+  }
+
+  // ---- everything that gets sent ----
+  function data(stage){
+    var o={first_name:val('first_name'),last_name:val('last_name'),phone:val('phone'),email:val('email'),
+      sms_consent:F('sms_consent').checked?'yes':'no',newsletter:F('newsletter').checked?'yes':'no',
+      address:val('address'),zip:val('zip')};
+    var list=vehs.length?vehs:[];
+    var f=list[0]||{};
+    o.vehicle_year=f.year||'';o.vehicle_make=f.make||'';o.vehicle_model=f.model||'';o.vehicle_trim=f.trim||'';o.vehicle_size=f.size||'';
+    o.exterior_level=f.ext||'';o.interior_level=f.int||'';
+    o.vehicle_count=list.length;
+    list.forEach(function(v,i){if(!i)return;var k='vehicle_'+(i+1)+'_';o[k+'set_price']=v.setPrice||'';o[k+'exterior_price']=v.extPrice||'';o[k+'interior_price']=v.intPrice||'';o[k+'year']=v.year;o[k+'make']=v.make;o[k+'model']=v.model;o[k+'trim']=v.trim;o[k+'size']=v.size;o[k+'exterior_level']=v.ext;o[k+'interior_level']=v.int;});
+    o.vehicles_summary=list.map(function(v){return vname(v)+' ('+(v.size||'size unknown')+', exterior '+LV[v.ext]+', interior '+LV[v.int]+(v.setPrice?', $'+v.setPrice+' = exterior $'+v.extPrice+' + interior $'+v.intPrice:'')+')';}).join(' | ');
+    var r=total();o.set_price=f.setPrice||'';o.exterior_price=f.extPrice||'';o.interior_price=f.intPrice||'';o.price_low=(list.length&&r.state==='ok')?r.lo:'';o.price_high=(list.length&&r.state==='ok')?r.hi:'';
+    o.timing=val('timing');o.notes=val('notes');
+    o.vehicle=list.map(vname).join(' + ');
+    o.condition=list.map(function(v){return 'Exterior '+LV[v.ext]+' / Interior '+LV[v.int];}).join(' + ');
+    o.price_range=(list.length&&r.state==='ok')?('$'+r.hi+'-$'+r.lo):(list.length&&r.state==='call'?'on the call':'');
+    o.tags=(stage==='complete'?'full-detail-lead':'full-detail-started')+(F('newsletter').checked?',newsletter':'');
+    o.watched_video=sent.fd_video_100?'all of it':sent.fd_video_75?'most of it':sent.fd_video_25?'some of it':sent.fd_video_play?'started it':'no';
+    o.stage=stage;o.source='full-detail-funnel';o.page=location.href;if(testing)o.test='yes';
+    location.search.replace(/[?&](utm_[a-z]+|fbclid)=([^&]*)/g,function(_,k,v){o[k]=decodeURIComponent(v);});
+    return o;
+  }
+  function send(stage){
+    var url=(form.getAttribute('data-endpoint')||'').trim();
+    if(!url||F('company').value)return;
+    var o=data(stage),body=Object.keys(o).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(o[k]);}).join('&');
+    try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body});}catch(e){}
+  }
+  // answers stay on their own phone for 7 days, so the link in the follow-up email opens where they stopped
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({c:data(''),v:vehs,t:Date.now()}));}catch(e){}}
+  function load(){
+    var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    if(o&&o.t&&Date.now()-o.t>7*864e5){o=null;try{localStorage.removeItem(KEY);}catch(e){}}
+    if(!o||!o.c)return false;
+    ['first_name','last_name','phone','email','address','zip'].forEach(function(n){F(n).value=o.c[n]||'';});
+    F('sms_consent').checked=o.c.sms_consent==='yes';F('newsletter').checked=o.c.newsletter==='yes';
+    F('timing').value=o.c.timing||'';F('notes').value=o.c.notes||'';
+    if(o.v&&o.v.length){vehs=o.v;cur=0;writeVeh(vehs[0]);}
+    return true;
+  }
+  function paint(){$$('.lvc,.lvns',form).forEach(function(l){var r=$('input[type=radio]',l);l.classList.toggle('sel',!!(r&&r.checked));});}
+
+  form.addEventListener('change',function(e){
+    var n=e.target.name;if(n==='sms_consent')$('.fsms',form).classList.remove('bad');
+    if(n==='vehicle_year')onYear();else if(n==='vehicle_make')onMake();else if(n==='vehicle_model')onModel();else if(n==='vehicle_trim')onTrim();
+    paint();save();
+  });
+  form.addEventListener('input',function(e){var w=e.target.closest&&e.target.closest('.ff');if(w)w.classList.remove('bad');if(!sent.fd_form_start)reach('form_start','fd_form_start');});
+
+  // phone formats itself as they type
+  function fmtPhone(){var ph=F('phone'),d=ph.value.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);
+    ph.value=d.length>6?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d.length>3?'('+d.slice(0,3)+') '+d.slice(3):d;}
+  F('phone').addEventListener('input',fmtPhone);
+  F('zip').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,5);});
+
+  function check(n){
+    var st=$('.fstep[data-step="'+n+'"]',form),bad=[],msg='';
+    function need(name,ok){var f=F(name),w=f.closest?f.closest('.ff'):null,good=ok(val(name));if(w)w.classList.toggle('bad',!good);if(!good)bad.push(f);}
+    if(n===1){
+      need('first_name',function(v){return v.length>0;});
+      need('phone',function(v){return v.replace(/\D/g,'').length===10;});
+      need('email',function(v){return /^\S+@\S+\.\S+$/.test(v);});
+      if(bad.length)msg='We need a first name, a 10 digit phone number and an email.';
+      var okSms=F('sms_consent').checked;$('.fsms',form).classList.toggle('bad',!okSms);
+      if(!bad.length&&!okSms)msg='Tick the box so we can text you about your appointment.';
+    }
+    if(n===2){
+      if(cur===0){need('address',function(v){return v.length>3;});need('zip',function(v){return /^\d{5}$/.test(v);});}
+      need('vehicle_year',function(v){return !!v;});need('vehicle_make',function(v){return !!v;});need('vehicle_model',function(v){return v.length>0;});
+      if(bad.length)msg=cur===0?'We need your address, zip code and the year, make and model.':'We need the year, make and model.';
+      else if(!radio('vehicle_size')){fsz.hidden=false;msg='Pick the size closest to your vehicle.';}
+    }
+    if(n===3){if(!radio('cond_ext')||!radio('cond_int'))msg='Pick one for the exterior and one for the interior, or Not sure.';}
+    var e=$('.ferr',st);e.textContent=msg;e.classList.toggle('on',!!msg);
+    if(bad.length)bad[0].focus();
+    return !msg;
+  }
+  function show(n){
+    step=n;
+    $$('.fstep',form).forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-step')===n);});
+    $$('.fprog i',form).forEach(function(b,i){b.classList.toggle('on',i<Math.min(n,4));});
+    $('.fprog',form).hidden=(n<2||n>4); // the step count only shows once they've pressed Next
+    if(n===2){var extra=cur>0;$('.faddr',form).hidden=extra;$('.fvh',form).textContent=extra?'Your next vehicle':'Where is it, and what is it?';$('.fvn',form).textContent=extra?'Vehicle '+(cur+1):'Vehicle';}
+    if(n===3)photos();else shut();
+    if(n===4)summary();
+    var top=form.getBoundingClientRect().top;
+    if(top<0||top>innerHeight*0.5)form.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  form.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.type==='submit')return;
+    if(b.hasAttribute('data-more')){more(b.getAttribute('data-more'),b);return;}
+    if(b.hasAttribute('data-remove')){vehs.splice(+b.getAttribute('data-remove'),1);save();summary();return;}
+    if(b.hasAttribute('data-edit')){cur=+b.getAttribute('data-edit');writeVeh(vehs[cur]).then(function(){show(2);});return;}
+    var act=b.getAttribute('data-act');if(!act)return;
+    if(act==='add'){track('fd_add_vehicle',{count:vehs.length+1});cur=vehs.length;writeVeh({}).then(function(){show(2);});return;}
+    if(act==='next'){
+      if(!check(step))return;
+      if(step===1){if(!sentPartial){sentPartial=true;send('partial');}reach('step1_contact','fd_step1_contact',{newsletter:F('newsletter').checked?'yes':'no'});if(F('newsletter').checked)track('fd_newsletter_join',{},true);show(2);}
+      else if(step===2){reach('step2_vehicle','fd_step2_vehicle',{size:radio('vehicle_size')});show(3);}
+      else if(step===3){vehs[cur]=readVeh();save();reach('step3_condition','fd_step3_condition',{exterior:vehs[cur].ext,interior:vehs[cur].int});show(4);}
+      return;
+    }
+    if(act==='back'){
+      if(step===2){if(cur>0){cur=vehs.length-1;writeVeh(vehs[cur]).then(function(){show(4);});}else show(1);}
+      else if(step===3)show(2);
+      else if(step===4){cur=vehs.length-1;writeVeh(vehs[cur]).then(function(){show(3);});}
+    }
+  });
+  form.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||e.target.tagName==='BUTTON'||e.target.tagName==='TEXTAREA')return;
+    if(e.target.name==='address'&&document.querySelector('.pac-container:not([style*="display: none"])')){e.preventDefault();return;} // Enter picks Google's suggestion, it doesn't jump steps
+    var st=e.target.closest('.fstep');if(!st)return;e.preventDefault();
+    var n=$('.fnext',st);if(n)n.click();
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();if(step!==4||!check(4))return;
+    var sb=$('.fstep[data-step="4"] [type=submit]',form);if(sb){sb.disabled=true;sb.textContent='Sent';}
+    try{if(navigator.vibrate)navigator.vibrate(30);}catch(x){}
+    send('complete');done=true;track('fd_submit',{vehicles:vehs.length,timing:val('timing')},true);
+    var fn=val('first_name');$('.fname',form).textContent=fn?', '+fn:'';
+    try{localStorage.removeItem(KEY);}catch(x){}
+    show(5);$('.fdone',form).focus({preventScroll:true});
+    if(!testing){
+      if(window.gtag)try{gtag('event','generate_lead',{form:'full-detail-funnel'});}catch(x){}
+      if(window.fbq)try{fbq('track','Lead');}catch(x){}
+    }
+  });
+
+  // ---- address: Google's address suggestions, the way Urable does it. Needs a Google Maps key in data-maps-key. ----
+  // Loads only when they first touch the address field, so it costs the page nothing up front. No key, or Google
+  // refuses it, and the field stays a plain typed address.
+  (function(){
+    var key=(form.getAttribute('data-maps-key')||'').trim(),inp=F('address'),asked=false;
+    if(!key||!inp)return;
+    function wire(){
+      try{
+        var ac=new google.maps.places.Autocomplete(inp,{types:['address'],componentRestrictions:{country:'us'},fields:['address_components','formatted_address']});
+        ac.addListener('place_changed',function(){
+          var p=ac.getPlace()||{};if(p.formatted_address)inp.value=p.formatted_address.replace(/, USA$/,'');
+          (p.address_components||[]).forEach(function(c){if(c.types.indexOf('postal_code')>-1){F('zip').value=c.short_name;F('zip').closest('.ff').classList.remove('bad');}});
+          inp.closest('.ff').classList.remove('bad');save();track('fd_address_picked',{},true);
+        });
+      }catch(x){}
+    }
+    inp.addEventListener('focus',function(){
+      if(asked)return;asked=true;
+      window.spdMapsReady=wire;
+      var sc=document.createElement('script');sc.async=true;
+      sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&libraries=places&loading=async&callback=spdMapsReady';
+      document.head.appendChild(sc);
+    });
+  })();
+
+  // ---- the YouTube nudge: shows only once a channel link is in data-youtube on its section ----
+  $$('.ytsec').forEach(function(y){var u=(y.getAttribute('data-youtube')||'').trim();if(u.indexOf('https://')!==0)return;
+    var a=$('.ytlink',y);a.href=u;y.hidden=false;a.addEventListener('click',function(){track('fd_youtube_click',{},true);});});
+
+  // ---- test button: only shows with data-test="1" on the form, or #test on the address ----
+  var tb=$('.ftest',form);
+  if(form.getAttribute('data-test')==='1'||location.hash==='#test'){
+    tb.hidden=false;
+    tb.addEventListener('click',function(){
+      testing=true;
+      F('first_name').value='Test';F('last_name').value='Customer';F('phone').value='9035550123';fmtPhone();F('email').value='test@example.com';
+      F('sms_consent').checked=true;F('newsletter').checked=true;
+      F('address').value='123 Lakeshore Dr, Gun Barrel City';F('zip').value='75156';
+      F('timing').value='Within two weeks';F('notes').value='Test note: dog rides in the back seat.';
+      vehs=[];cur=0;
+      writeVeh({year:'2021',make:'Lexus',model:'RX',trim:'350',size:SIZE.S,ext:'1',int:'1'}).then(function(){
+        save();show(1);tb.textContent='Filled. Tap Next through it, or tap again to refill';
+      });
+    });
+  }
+  var had=load();
+  // ?resume=1 is the link in the follow-up email: straight to the form, past step 1 if this phone still has it
+  if(/[?&]resume=/.test(location.search)){
+    var ok1=had&&val('first_name')&&val('phone').replace(/\D/g,'').length===10&&/^\S+@\S+\.\S+$/.test(val('email'))&&F('sms_consent').checked;
+    if(ok1){sentPartial=true;show(2);}
+    track('fd_resume',{saved:ok1?'yes':'no'},true);
+    setTimeout(function(){try{form.scrollIntoView({block:'start'});}catch(e){}},400);
+  }
+})();
+</script>
+<script>(function(){var r=document.querySelectorAll('.spd[class*=" spd-"]');function f(){var s=(innerWidth-document.documentElement.clientWidth)+"px";r.forEach(function(e){e.style.setProperty("--sbw",s);for(var p=e.parentElement;p&&p!==document.body;p=p.parentElement){var c=getComputedStyle(p);if(c.overflowX!=="visible"||c.overflowY!=="visible")p.style.overflow="visible"}})}f();addEventListener("resize",f)})();</script>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/sitewire.js" data-ga4="G-ZVRP0SLZQV" defer></script>
