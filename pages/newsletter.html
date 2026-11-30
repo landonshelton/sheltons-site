@@ -1,4 +1,4 @@
-<div id="spd-live" data-page="newsletter" data-v="7903066ead">
+<div id="spd-live" data-page="newsletter" data-v="58d8968f4a">
 <!--
   Shelton's Premium Detail · NEWSLETTER page
   slug:    /newsletter   (the welcome email's topic buttons land here)
@@ -265,8 +265,16 @@
   var cid='';try{cid=(new URLSearchParams(location.search).get('c')||'').trim();}catch(e){}
   if(!/^[A-Za-z0-9]{12,40}$/.test(cid))cid='';
   if(cid)form.classList.add('known');
-  var KEY='spd-news-topics';
-  try{var kept=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach(function(b){if(kept.indexOf(b.value)>-1)b.checked=true;});}catch(e){}
+  /* RELAY: the lead relay's /topics door keeps each reader's picks by id, so
+     the boxes open already ticked on any device, and passes a save on to
+     HOOK_ID. If the relay is down, the save goes straight to HOOK_ID. */
+  var RELAY='https://iris-lead-relay-173264348499.us-central1.run.app/topics';
+  var KEY='spd-news-topics',touched=false;
+  function tick(list){boxes.forEach(function(b){b.checked=list.indexOf(b.value)>-1;});}
+  try{tick(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
+  boxes.forEach(function(b){b.addEventListener('change',function(){touched=true;});});
+  if(cid)fetch(RELAY+'?c='+cid).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(d&&d.saved&&!touched){tick(d.topics||[]);paint();}}).catch(function(){});
   function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad);}
   function paint(){boxes.forEach(function(b){b.parentNode.classList.toggle('on',b.checked);});}
   boxes.forEach(function(b){b.addEventListener('change',paint);});paint();
@@ -283,8 +291,11 @@
       body.first_name=first;body.email=email;
     }
     btn.disabled=true;say('Saving...');
-    fetch(cid?HOOK_ID:HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){if(!r.ok)throw 0;
+    function direct(){return fetch(cid?HOOK_ID:HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+    var picks=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
+    var send=cid?fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:cid,topics:picks})})
+      .then(function(r){if(!r.ok)throw 0;return r;}).catch(direct):direct();
+    send.then(function(r){if(!r.ok)throw 0;
         var on=boxes.filter(function(b){return b.checked;}),n=on.length;
         try{localStorage.setItem(KEY,JSON.stringify(on.map(function(b){return b.value;})));}catch(x){}
         say(n?'Saved. You\'re set for '+n+' topic'+(n>1?'s':'')+'.':'Saved. You\'re not on any topic right now.');
