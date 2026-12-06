@@ -1,10 +1,10 @@
-<div id="spd-live" data-page="full-detail" data-v="921af80e37">
+<div id="spd-live" data-page="full-detail" data-v="a63fe7f225">
 <!--
   Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
   slug:    /landing_page (his pick, made in GHL 2026-11-29)
   source:  his notebook sketch 2026-11-27, "New sales process with VSL
            included"; design system lifted from detailing.ghl.html
-  built:   2026-12-05 · v0.29, step 3 asks inside and out, interior only or exterior only (v0.28, 2026-11-28: form connected to the lead relay)
+  built:   2026-12-06 · v0.30, step 3 pills: Full detail (Best value), Interior only, Exterior only, three across (v0.29, 2026-12-05: the one-side choice)
   paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
            Custom Code element -> paste this whole file -> save. Nothing else
            on the page. Selling page: no nav bar, crest top-left in the hero.
@@ -36,8 +36,9 @@
            is Level 2, + $350 if it's Level 3 (data-price-spread). Vehicles
            add up. URABLE DOES NOT HOLD THESE NUMBERS YET. The lead carries
            set_price, exterior_price and interior_price.
-  one side: step 3 opens with "Inside and out / Interior only / Exterior
-           only" (his ask, 2026-12-05). One side alone is priced from
+  one side: step 3 opens with "Full detail / Interior only / Exterior
+           only" (his ask, 2026-12-05), three pills across with Best value on
+           Full detail (his ask, 2026-12-06). One side alone is priced from
            data-price-single (pricing.md, "The split"): the exterior is
            flat across sizes, the interior goes by size, and one side
            alone costs more than its share of both. The skipped side is
@@ -241,6 +242,12 @@
 .spd .chips span{display:block;border:1.5px solid #d5dbe3;border-radius:99px;padding:12px 16px;font:600 14px/1 var(--b);color:var(--navy);background:#fff}
 .spd .chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
 .spd .chips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.spd .fscope{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}
+.spd .fscope label{display:flex;min-width:0}
+.spd .fscope span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px 4px;font-size:13px;line-height:1.15;border-width:2px}
+.spd .fscope .fbest span{border-color:var(--blue);background:#eef6fc}
+.spd .fscope .fbest input:checked+span{background:var(--navy);border-color:var(--navy)}
+.spd .fscope .fbest em{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);background:var(--blue);color:#fff;font:800 9.5px/1 var(--h);font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap;pointer-events:none}
 .spd .fbig{font:800 19px/1.2 var(--h);color:var(--navy);margin:10px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
 .spd .ff select:disabled{background-color:#f3f5f8;color:var(--muted);opacity:1}
 .spd .fprice{border:1.5px solid var(--blue);background:var(--blue-bg);border-radius:12px;padding:14px 14px 2px;margin:14px 0 4px}
@@ -455,7 +462,7 @@
       <h2>Condition guide</h2>
       <p class="flabel">What do you want done?</p>
       <div class="chips fscope">
-        <label><input type="radio" name="scope" value="both" checked><span>Inside and out</span></label>
+        <label class="fbest"><input type="radio" name="scope" value="both" checked><span>Full detail</span><em>Best value</em></label>
         <label><input type="radio" name="scope" value="int"><span>Interior only</span></label>
         <label><input type="radio" name="scope" value="ext"><span>Exterior only</span></label>
       </div>
