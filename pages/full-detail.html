@@ -1,10 +1,10 @@
-<div id="spd-live" data-page="full-detail" data-v="ced9401e4a">
+<div id="spd-live" data-page="full-detail" data-v="e560abe95d">
 <!--
   Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
   slug:    /landing_page (his pick, made in GHL 2026-11-29)
   source:  his notebook sketch 2026-11-27, "New sales process with VSL
            included"; design system lifted from detailing.ghl.html
-  built:   2026-11-28 · v0.28, form connected: sends to the lead relay; tag full-detail-started until they finish
+  built:   2026-12-06 · v0.31, step 3 pills: Full detail (Best value), Interior only, Exterior only, three across, no question line above them (v0.29, 2026-12-05: the one-side choice)
   paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
            Custom Code element -> paste this whole file -> save. Nothing else
            on the page. Selling page: no nav bar, crest top-left in the hero.
@@ -36,6 +36,14 @@
            is Level 2, + $350 if it's Level 3 (data-price-spread). Vehicles
            add up. URABLE DOES NOT HOLD THESE NUMBERS YET. The lead carries
            set_price, exterior_price and interior_price.
+  one side: step 3 opens with "Full detail / Interior only / Exterior
+           only" (his ask, 2026-12-05), three pills across with Best value on
+           Full detail (his ask, 2026-12-06). One side alone is priced from
+           data-price-single (pricing.md, "The split"): the exterior is
+           flat across sizes, the interior goes by size, and one side
+           alone costs more than its share of both. The skipped side is
+           sent as level "none". The high end takes that side's share of
+           the spread (interior 60%, exterior 40%).
   photos:  each level card shows img/level-N-ext-main.jpg (or -int-), and
            the pop-up shows level-N-ext-1.jpg, -2.jpg... Where he picked a
            set for the vehicle's type on the photo board, the card and
@@ -234,6 +242,12 @@
 .spd .chips span{display:block;border:1.5px solid #d5dbe3;border-radius:99px;padding:12px 16px;font:600 14px/1 var(--b);color:var(--navy);background:#fff}
 .spd .chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
 .spd .chips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.spd .fscope{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 18px}
+.spd .fscope label{display:flex;min-width:0}
+.spd .fscope span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px 4px;font-size:13px;line-height:1.15;border-width:2px}
+.spd .fscope .fbest span{border-color:var(--blue);background:#eef6fc}
+.spd .fscope .fbest input:checked+span{background:var(--navy);border-color:var(--navy)}
+.spd .fscope .fbest em{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);background:var(--blue);color:#fff;font:800 9.5px/1 var(--h);font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap;pointer-events:none}
 .spd .fbig{font:800 19px/1.2 var(--h);color:var(--navy);margin:10px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
 .spd .ff select:disabled{background-color:#f3f5f8;color:var(--muted);opacity:1}
 .spd .fprice{border:1.5px solid var(--blue);background:var(--blue-bg);border-radius:12px;padding:14px 14px 2px;margin:14px 0 4px}
@@ -400,7 +414,7 @@
 </section>
 
 <section class="fsec" id="start">
-  <form class="fcard" data-endpoint="https://iris-lead-relay-173264348499.us-central1.run.app/form" data-test="" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" data-vehicles="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/" data-price-set='{"0":{"Coupe/Sedan":200,"Small/Midsize Suv":210,"Truck/Large Suv":220},"1":{"Coupe/Sedan":300,"Small/Midsize Suv":320,"Truck/Large Suv":340},"2":{"Coupe/Sedan":350,"Small/Midsize Suv":370,"Truck/Large Suv":390},"3":{"Coupe/Sedan":780,"Small/Midsize Suv":800,"Truck/Large Suv":820}}' data-price-interior-share="0.6" data-price-spread='{"0":80,"1":80,"2":100,"3":350}' novalidate>
+  <form class="fcard" data-endpoint="https://iris-lead-relay-173264348499.us-central1.run.app/form" data-test="" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" data-vehicles="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/" data-price-set='{"0":{"Coupe/Sedan":200,"Small/Midsize Suv":210,"Truck/Large Suv":220},"1":{"Coupe/Sedan":300,"Small/Midsize Suv":320,"Truck/Large Suv":340},"2":{"Coupe/Sedan":350,"Small/Midsize Suv":370,"Truck/Large Suv":390},"3":{"Coupe/Sedan":780,"Small/Midsize Suv":800,"Truck/Large Suv":820}}' data-price-interior-share="0.6" data-price-single='{"ext":{"0":80,"1":160,"2":180,"3":350},"int":{"0":{"Coupe/Sedan":150,"Small/Midsize Suv":160,"Truck/Large Suv":170},"1":{"Coupe/Sedan":205,"Small/Midsize Suv":230,"Truck/Large Suv":270},"2":{"Coupe/Sedan":235,"Small/Midsize Suv":260,"Truck/Large Suv":300},"3":{"Coupe/Sedan":495,"Small/Midsize Suv":520,"Truck/Large Suv":560}}}' data-price-spread='{"0":80,"1":80,"2":100,"3":350}' novalidate>
     <button class="ftest" type="button" hidden>Fill test answers</button>
     <div class="fprog" aria-hidden="true" hidden><i class="on"></i><i></i><i></i><i></i></div>
 
@@ -446,7 +460,13 @@
     <div class="fstep" data-step="3">
       <p class="fstepn">Step 3 of 4</p>
       <h2>Condition guide</h2>
+      <div class="chips fscope">
+        <label class="fbest"><input type="radio" name="scope" value="both" checked><span>Full detail</span><em>Best value</em></label>
+        <label><input type="radio" name="scope" value="int"><span>Interior only</span></label>
+        <label><input type="radio" name="scope" value="ext"><span>Exterior only</span></label>
+      </div>
       <p class="fnote">Pick the one that looks like yours. Tap + to see more.</p>
+      <div class="fside" data-wrap="ext">
       <p class="fbig2">Exterior</p>
       <div class="lvgrid" data-side="ext">
         <div class="lvc">
@@ -467,6 +487,8 @@
         </div>
         <label class="lvns"><input type="radio" name="cond_ext" value="not sure"><span>Not sure. We'll sort it out on the call.</span></label>
       </div>
+      </div>
+      <div class="fside" data-wrap="int">
       <p class="fbig2">Interior</p>
       <div class="lvgrid" data-side="int">
         <div class="lvc">
@@ -486,6 +508,7 @@
           <button class="lvplus" type="button" data-more="int-3" aria-label="More about Level 3">+</button>
         </div>
         <label class="lvns"><input type="radio" name="cond_int" value="not sure"><span>Not sure. We'll sort it out on the call.</span></label>
+      </div>
       </div>
       <p class="fguide">These are not different packages, just the condition your vehicle is in right now. No matter where it's at, they all get brought back to our standard. The only difference is the time, effort and cost.</p>
       <p class="ferr" role="alert"></p>
@@ -641,7 +664,12 @@
   // ---- state: the vehicles they've added, and which one is on screen ----
   var vehs=[],cur=0,step=1,sentPartial=false,testing=false;
   var SIZE={C:'Coupe/Sedan',S:'Small/Midsize Suv',T:'Truck/Large Suv'};
-  var LV={'0':'Level 0','1':'Level 1','2':'Level 2','3':'Level 3','not sure':'Not sure'};
+  var LV={'0':'Level 0','1':'Level 1','2':'Level 2','3':'Level 3','not sure':'Not sure','none':'not included'};
+  // one side only: the skipped side is carried as 'none'
+  function scope(){return radio('scope')||'both';}
+  function scopeOf(v){return v.ext==='none'?'int':v.int==='none'?'ext':'both';}
+  function sidesShown(){var sc=scope();$$('.fside',form).forEach(function(w){var k=w.getAttribute('data-wrap');w.hidden=(sc==='int'&&k==='ext')||(sc==='ext'&&k==='int');});}
+  function condWords(v){return v.ext==='none'?'Interior only, '+LV[v.int]:v.int==='none'?'Exterior only, '+LV[v.ext]:'Exterior '+LV[v.ext]+' / Interior '+LV[v.int];}
 
   // ---- vehicle: year -> make -> model -> trim, size comes with the model ----
   var VEH=(form.getAttribute('data-vehicles')||'').trim(),vdata=null,vcache={};
@@ -697,9 +725,9 @@
 
   // read / write the vehicle that's on screen
   function val(n){var v=F(n).value.trim();return v==='__other'?'':v;}
-  function readVeh(){return {year:val('vehicle_year'),make:val('vehicle_make'),model:val('vehicle_model'),trim:val('vehicle_trim'),size:radio('vehicle_size'),ext:radio('cond_ext'),int:radio('cond_int')};}
+  function readVeh(){return {year:val('vehicle_year'),make:val('vehicle_make'),model:val('vehicle_model'),trim:val('vehicle_trim'),size:radio('vehicle_size'),ext:scope()==='int'?'none':radio('cond_ext'),int:scope()==='ext'?'none':radio('cond_int')};}
   function writeVeh(v){
-    v=v||{};F('vehicle_year').value=v.year||'';setRadio('cond_ext',v.ext||'');setRadio('cond_int',v.int||'');paint();
+    v=v||{};F('vehicle_year').value=v.year||'';setRadio('scope',scopeOf(v));setRadio('cond_ext',v.ext==='none'?'':v.ext||'');setRadio('cond_int',v.int==='none'?'':v.int||'');sidesShown();paint();
     return onYear().then(function(){
       if(!v.year)return;
       var m=F('vehicle_make');
@@ -753,8 +781,19 @@
   try{SETP=JSON.parse(form.getAttribute('data-price-set')||'{}');}catch(x){}
   try{SPREAD=JSON.parse(form.getAttribute('data-price-spread')||'{}');}catch(x){}
   function sides(level,size){var p=(SETP[level]||{})[size];if(typeof p!=='number')return null;var e=Math.round(p*(1-ISHARE)/5)*5;return {ext:e,int:p-e};}
+  var SINGLE={};try{SINGLE=JSON.parse(form.getAttribute('data-price-single')||'{}');}catch(x){}
+  // one side alone: its own price (exterior flat, interior by size), and that side's share of the spread
+  function single(v){
+    var side=v.ext==='none'?'int':'ext',lv=v[side],p=(SINGLE[side]||{})[lv];
+    if(p&&typeof p==='object')p=p[v.size];
+    if(typeof p!=='number')return null;
+    var sp=SPREAD[lv]||0,es=Math.round(sp*(1-ISHARE)/5)*5;
+    v.extPrice=side==='ext'?p:'';v.intPrice=side==='int'?p:'';v.setPrice=p;
+    return [p,p+(side==='ext'?es:sp-es)];
+  }
   function rangeFor(v){
     if(v.ext==='not sure'||v.int==='not sure')return 'call';
+    if(v.ext==='none'||v.int==='none')return single(v);
     var a=sides(v.ext,v.size),b=sides(v.int,v.size);if(!a||!b)return null;
     var worst=Math.max(+v.ext,+v.int),low=a.ext+b.int;
     v.extPrice=a.ext;v.intPrice=b.int;v.setPrice=low;
@@ -773,7 +812,7 @@
     vehs.forEach(function(v,i){
       var d=document.createElement('div');d.className='fveh';
       var t=document.createElement('div');var b=document.createElement('b');b.textContent=vname(v)||'Vehicle '+(i+1);
-      var sm=document.createElement('small');sm.textContent='Exterior: '+LV[v.ext]+' · Interior: '+LV[v.int];t.appendChild(b);t.appendChild(sm);d.appendChild(t);
+      var sm=document.createElement('small');sm.textContent=v.ext==='none'?'Interior only: '+LV[v.int]:v.int==='none'?'Exterior only: '+LV[v.ext]:'Exterior: '+LV[v.ext]+' · Interior: '+LV[v.int];t.appendChild(b);t.appendChild(sm);d.appendChild(t);
       var a=document.createElement('span');a.className='fvact';
       var e=document.createElement('button');e.type='button';e.textContent='Edit';e.setAttribute('data-edit',i);a.appendChild(e);
       if(vehs.length>1){var x=document.createElement('button');x.type='button';x.textContent='Remove';x.setAttribute('data-remove',i);a.appendChild(x);}
@@ -797,11 +836,11 @@
     o.exterior_level=f.ext||'';o.interior_level=f.int||'';
     o.vehicle_count=list.length;
     list.forEach(function(v,i){if(!i)return;var k='vehicle_'+(i+1)+'_';o[k+'set_price']=v.setPrice||'';o[k+'exterior_price']=v.extPrice||'';o[k+'interior_price']=v.intPrice||'';o[k+'year']=v.year;o[k+'make']=v.make;o[k+'model']=v.model;o[k+'trim']=v.trim;o[k+'size']=v.size;o[k+'exterior_level']=v.ext;o[k+'interior_level']=v.int;});
-    o.vehicles_summary=list.map(function(v){return vname(v)+' ('+(v.size||'size unknown')+', exterior '+LV[v.ext]+', interior '+LV[v.int]+(v.setPrice?', $'+v.setPrice+' = exterior $'+v.extPrice+' + interior $'+v.intPrice:'')+')';}).join(' | ');
+    o.vehicles_summary=list.map(function(v){return vname(v)+' ('+(v.size||'size unknown')+', '+(v.ext==='none'||v.int==='none'?condWords(v)+(v.setPrice?', $'+v.setPrice:''):'exterior '+LV[v.ext]+', interior '+LV[v.int]+(v.setPrice?', $'+v.setPrice+' = exterior $'+v.extPrice+' + interior $'+v.intPrice:''))+')';}).join(' | ');
     var r=total();o.set_price=f.setPrice||'';o.exterior_price=f.extPrice||'';o.interior_price=f.intPrice||'';o.price_low=(list.length&&r.state==='ok')?r.lo:'';o.price_high=(list.length&&r.state==='ok')?r.hi:'';
     o.timing=val('timing');o.notes=val('notes');
     o.vehicle=list.map(vname).join(' + ');
-    o.condition=list.map(function(v){return 'Exterior '+LV[v.ext]+' / Interior '+LV[v.int];}).join(' + ');
+    o.condition=list.map(condWords).join(' + ');
     o.price_range=(list.length&&r.state==='ok')?('$'+r.hi+'-$'+r.lo):(list.length&&r.state==='call'?'on the call':'');
     o.tags=(stage==='complete'?'full-detail-lead':'full-detail-started')+(F('newsletter').checked?',newsletter':'');
     o.watched_video=sent.fd_video_100?'all of it':sent.fd_video_75?'most of it':sent.fd_video_25?'some of it':sent.fd_video_play?'started it':'no';
@@ -831,7 +870,7 @@
 
   form.addEventListener('change',function(e){
     var n=e.target.name;if(n==='sms_consent')$('.fsms',form).classList.remove('bad');
-    if(n==='vehicle_year')onYear();else if(n==='vehicle_make')onMake();else if(n==='vehicle_model')onModel();else if(n==='vehicle_trim')onTrim();
+    if(n==='vehicle_year')onYear();else if(n==='vehicle_make')onMake();else if(n==='vehicle_model')onModel();else if(n==='vehicle_trim')onTrim();else if(n==='scope'){sidesShown();track('fd_scope',{scope:scope()});}
     paint();save();
   });
   form.addEventListener('input',function(e){var w=e.target.closest&&e.target.closest('.ff');if(w)w.classList.remove('bad');if(!sent.fd_form_start)reach('form_start','fd_form_start');});
@@ -859,7 +898,10 @@
       if(bad.length)msg=cur===0?'We need your address, zip code and the year, make and model.':'We need the year, make and model.';
       else if(!radio('vehicle_size')){fsz.hidden=false;msg='Pick the size closest to your vehicle.';}
     }
-    if(n===3){if(!radio('cond_ext')||!radio('cond_int'))msg='Pick one for the exterior and one for the interior, or Not sure.';}
+    if(n===3){var sc=scope();
+      if(sc==='int'){if(!radio('cond_int'))msg='Pick the one that looks like your interior, or Not sure.';}
+      else if(sc==='ext'){if(!radio('cond_ext'))msg='Pick the one that looks like your exterior, or Not sure.';}
+      else if(!radio('cond_ext')||!radio('cond_int'))msg='Pick one for the exterior and one for the interior, or Not sure.';}
     var e=$('.ferr',st);e.textContent=msg;e.classList.toggle('on',!!msg);
     if(bad.length)bad[0].focus();
     return !msg;
@@ -886,7 +928,7 @@
       if(!check(step))return;
       if(step===1){if(!sentPartial){sentPartial=true;send('partial');}reach('step1_contact','fd_step1_contact',{newsletter:F('newsletter').checked?'yes':'no'});if(F('newsletter').checked)track('fd_newsletter_join',{},true);show(2);}
       else if(step===2){reach('step2_vehicle','fd_step2_vehicle',{size:radio('vehicle_size')});show(3);}
-      else if(step===3){vehs[cur]=readVeh();save();reach('step3_condition','fd_step3_condition',{exterior:vehs[cur].ext,interior:vehs[cur].int});show(4);}
+      else if(step===3){vehs[cur]=readVeh();save();reach('step3_condition','fd_step3_condition',{exterior:vehs[cur].ext,interior:vehs[cur].int,scope:scopeOf(vehs[cur])});show(4);}
       return;
     }
     if(act==='back'){
