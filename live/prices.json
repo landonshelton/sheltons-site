@@ -1,6 +1,78 @@
 {
- "at": "2026-12-05T11:56:57Z",
+ "at": "2026-12-06T11:56:48Z",
  "products": {
+  "7c94BEmN1f2YAfE7DpnG": {
+   "name": "Interior Only Restoration (Lvl 3)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 495.0,
+    "Small/Midsize Suv": 520.0,
+    "Truck/Large Suv": 560.0
+   }
+  },
+  "0eNkkWuYpX2fBDjumhEd": {
+   "name": "Interior Only Reset (Lvl 2)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 235.0,
+    "Small/Midsize Suv": 260.0,
+    "Truck/Large Suv": 300.0
+   }
+  },
+  "KmFaSdK89onzsCUvUOvG": {
+   "name": "Interior Only Detail (Lvl 1)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 205.0,
+    "Small/Midsize Suv": 230.0,
+    "Truck/Large Suv": 270.0
+   }
+  },
+  "kDu7VowMy0TCGdwKQ6by": {
+   "name": "Interior Only Maintenance (Lvl 0)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 150.0,
+    "Small/Midsize Suv": 160.0,
+    "Truck/Large Suv": 170.0
+   }
+  },
+  "fydrBiyt886AXyOWPYXl": {
+   "name": "Exterior Only Restoration (Lvl 3)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 350.0,
+    "Small/Midsize Suv": 350.0,
+    "Truck/Large Suv": 350.0
+   }
+  },
+  "eQJQilf8DBxq94GAld2N": {
+   "name": "Exterior Only Reset (Lvl 2)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 180.0,
+    "Small/Midsize Suv": 180.0,
+    "Truck/Large Suv": 180.0
+   }
+  },
+  "mHrPUzEiOJZPcjYX037r": {
+   "name": "Exterior Only Detail (Lvl 1)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 160.0,
+    "Small/Midsize Suv": 160.0,
+    "Truck/Large Suv": 160.0
+   }
+  },
+  "bf3AKofMx3Zsn9eQ60e5": {
+   "name": "Exterior Only Maintenance (Lvl 0)",
+   "shop": false,
+   "tiers": {
+    "Coupe/Sedan": 80.0,
+    "Small/Midsize Suv": 80.0,
+    "Truck/Large Suv": 80.0
+   }
+  },
   "w68VQJr26VQfdcucU1RP": {
    "name": "Interior Restoration (Lvl 3)",
    "shop": false,
