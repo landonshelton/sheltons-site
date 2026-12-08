@@ -1,10 +1,10 @@
-<div id="spd-live" data-page="full-detail" data-v="4342a84362">
+<div id="spd-live" data-page="full-detail" data-v="8f6e9ab5b5">
 <!--
   Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
   slug:    /landing_page (his pick, made in GHL 2026-11-29)
   source:  his notebook sketch 2026-11-27, "New sales process with VSL
            included"; design system lifted from detailing.ghl.html
-  built:   2026-12-08 · v0.34 LIVE: the better-sound cut; the player's own controls are gone, replaced by a bar that runs fast early, slows, and fades out between 3:00 and 4:00 (BAR in the script); tap the video to pause · v0.33: the VSL is on the page, with watch tracking (how far they got, pauses, scrolling away) on every event and the lead · v0.32, 2026-12-06: vehicle counter above the form, Our standard section, time estimate beside the price, the call step in his words · v0.31, step 3 pills: Full detail (Best value), Interior only, Exterior only, three across, no question line above them (v0.29, 2026-12-05: the one-side choice)
+  built:   2026-12-08 · v0.35 LIVE: a control band like the one on Alex Hormozi's VSL (his screenshot): pause, sound, and the bar as a white line on a see-through blue band, up on hover or tap and while paused · v0.34: the better-sound cut; the player's own controls are gone, replaced by a bar that runs fast early, slows, and fades out between 3:00 and 4:00 (BAR in the script); tap the video to pause · v0.33: the VSL is on the page, with watch tracking (how far they got, pauses, scrolling away) on every event and the lead · v0.32, 2026-12-06: vehicle counter above the form, Our standard section, time estimate beside the price, the call step in his words · v0.31, step 3 pills: Full detail (Best value), Interior only, Exterior only, three across, no question line above them (v0.29, 2026-12-05: the one-side choice)
   paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
            Custom Code element -> paste this whole file -> save. Nothing else
            on the page. Selling page: no nav bar, crest top-left in the hero.
@@ -208,6 +208,16 @@
 .spd .vpz{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(11,18,32,.4);-webkit-tap-highlight-color:transparent}
 .spd .vpz i{width:76px;height:76px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .spd .vpz i::before{content:'';border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.spd .vctl{position:absolute;left:0;right:0;bottom:0;height:50px;display:flex;align-items:center;gap:16px;padding:0 16px;background:rgba(59,143,196,.82);opacity:0;pointer-events:none;transition:opacity .25s}
+.spd .vsl.ctl .vctl{opacity:1;pointer-events:auto}
+.spd .vsl.ctl .vbar{opacity:0!important}
+.spd .vctl button{flex:none;width:30px;height:30px;margin:0;padding:0;border:0;cursor:pointer;background:center/24px no-repeat;-webkit-tap-highlight-color:transparent}
+.spd .vctl .vpp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='5' y='4' width='5' height='16' rx='1.5'/%3E%3Crect x='14' y='4' width='5' height='16' rx='1.5'/%3E%3C/svg%3E")}
+.spd .vctl .vpp.pl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E")}
+.spd .vctl .vvol{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15 8.5a5 5 0 0 1 0 7M17.8 5.6a9 9 0 0 1 0 12.8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.spd .vctl .vvol.off{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M16 9l6 6M22 9l-6 6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.spd .vctl .vline{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;margin-right:6px;transition:opacity 1s linear}
+.spd .vctl .vline i{display:block;height:100%;width:0;border-radius:2px;background:#fff;transition:width .3s linear}
 .spd .vplay{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;cursor:pointer;display:grid;place-items:center;gap:0;color:#fff;background:linear-gradient(180deg,rgba(11,18,32,.35),rgba(11,18,32,.75)),url(https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/owner-landon.jpg) center 22%/cover no-repeat;font:700 12px/1 var(--h);letter-spacing:.16em;text-transform:uppercase}
 .spd .vplay i{width:76px;height:76px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .spd .vplay i::before{content:'';border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
@@ -726,14 +736,21 @@
     // BAR.pace = seconds for it to cross about two thirds; it fades from BAR.fade to BAR.gone (seconds into the video).
     var BAR={pace:90,fade:180,gone:240},bar=document.createElement('div'),pz=document.createElement('button');
     bar.className='vbar';bar.hidden=true;bar.innerHTML='<i></i>';pz.type='button';pz.className='vpz';pz.hidden=true;pz.setAttribute('aria-label','Play the video');pz.innerHTML='<i></i>';
-    function paint(){var t=el.currentTime||0;bar.firstChild.style.width=(100*(1-Math.exp(-t/BAR.pace))).toFixed(2)+'%';bar.style.opacity=t<BAR.fade?1:t>=BAR.gone?0:(BAR.gone-t)/(BAR.gone-BAR.fade);}
-    if(kind==='file'){v.appendChild(bar);v.appendChild(pz);
+    // the control band, copied from Alex Hormozi's VSL player: pause, sound, the same bar as a white line. Up on hover or tap, and while paused.
+    var ctl=document.createElement('div'),hideT;ctl.className='vctl';ctl.innerHTML='<button type="button" class="vpp" aria-label="Pause or play"></button><button type="button" class="vvol" aria-label="Sound on or off"></button><div class="vline"><i></i></div>';
+    var pp=ctl.children[0],vol=ctl.children[1],line=ctl.children[2];
+    function wake(){if(!heard)return;v.classList.add('ctl');clearTimeout(hideT);hideT=setTimeout(function(){if(!el.paused)v.classList.remove('ctl');},2800);}
+    function paint(){var t=el.currentTime||0,w=(100*(1-Math.exp(-t/BAR.pace))).toFixed(2)+'%',o=t<BAR.fade?1:t>=BAR.gone?0:(BAR.gone-t)/(BAR.gone-BAR.fade);bar.firstChild.style.width=w;bar.style.opacity=o;line.firstChild.style.width=w;line.style.opacity=o;}
+    if(kind==='file'){v.appendChild(bar);v.appendChild(pz);v.appendChild(ctl);
+      v.addEventListener('mousemove',wake);v.addEventListener('touchstart',wake,{passive:true});v.addEventListener('mouseleave',function(){if(!el.paused)v.classList.remove('ctl');});
+      pp.addEventListener('click',function(){if(el.paused){var p=el.play();if(p&&p.catch)p.catch(function(){});}else el.pause();});
+      vol.addEventListener('click',function(){el.muted=!el.muted;vol.classList.toggle('off',el.muted);wake();});
       el.addEventListener('click',function(){if(!heard)return;if(el.paused){var p=el.play();if(p&&p.catch)p.catch(function(){});}else el.pause();});
       pz.addEventListener('click',function(){var p=el.play();if(p&&p.catch)p.catch(function(){});});
-      el.addEventListener('pause',function(){if(heard&&!el.seeking)pz.hidden=false;});el.addEventListener('play',function(){pz.hidden=true;});el.addEventListener('seeked',paint);}
+      el.addEventListener('pause',function(){if(heard&&!el.seeking)pz.hidden=false;pp.classList.add('pl');wake();});el.addEventListener('play',function(){pz.hidden=true;pp.classList.remove('pl');wake();});el.addEventListener('seeked',paint);}
     un.addEventListener('click',function(){
       heard=true;V.heard=true;reach('video_play','fd_video_play');sent.fd_video_play=1;
-      if(kind==='file'){el.loop=false;el.muted=false;bar.hidden=false;
+      if(kind==='file'){el.loop=false;el.muted=false;bar.hidden=false;wake();
         // back to the start, every time: some phones ignore the first jump on a stream, so ask until it takes
         var n=0,back=function(){V.max=0;try{el.currentTime=0;}catch(x){}paint();};back();
         var iv=setInterval(function(){if(el.currentTime<3||++n>8)clearInterval(iv);else back();},250);
