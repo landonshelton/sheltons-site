@@ -1,17 +1,17 @@
-<div id="spd-live" data-page="full-detail" data-v="c4e151ed70">
+<div id="spd-live" data-page="full-detail" data-v="9d50d1bce9">
 <!--
   Shelton's Premium Detail · FULL DETAIL funnel page (the VSL landing page)
   slug:    /landing_page (his pick, made in GHL 2026-11-29)
   source:  his notebook sketch 2026-11-27, "New sales process with VSL
            included"; design system lifted from detailing.ghl.html
-  built:   2026-12-08 · v0.36 LIVE: the thin bar along the bottom edge is gone; the band gets a gear that opens speed (1x to 2x) and volume · v0.35: a control band like the one on Alex Hormozi's VSL (his screenshot): pause, sound, and the bar as a white line on a see-through blue band, up on hover or tap and while paused · v0.34: the better-sound cut; the player's own controls are gone, replaced by a bar that runs fast early, slows, and fades out between 3:00 and 4:00 (BAR in the script); tap the video to pause · v0.33: the VSL is on the page, with watch tracking (how far they got, pauses, scrolling away) on every event and the lead · v0.32, 2026-12-06: vehicle counter above the form, Our standard section, time estimate beside the price, the call step in his words · v0.31, step 3 pills: Full detail (Best value), Interior only, Exterior only, three across, no question line above them (v0.29, 2026-12-05: the one-side choice)
+  built:   2026-12-08 · v0.37 LIVE: the unmute prompt is the whole video face now, a big white play button with a pulse and "Tap to hear this" on a darker scrim (visitors were scrolling past the small pill without sound) · v0.36: the thin bar along the bottom edge is gone; the band gets a gear that opens speed (1x to 2x) and volume · v0.35: a control band like the one on Alex Hormozi's VSL (his screenshot): pause, sound, and the bar as a white line on a see-through blue band, up on hover or tap and while paused · v0.34: the better-sound cut; the player's own controls are gone, replaced by a bar that runs fast early, slows, and fades out between 3:00 and 4:00 (BAR in the script); tap the video to pause · v0.33: the VSL is on the page, with watch tracking (how far they got, pauses, scrolling away) on every event and the lead · v0.32, 2026-12-06: vehicle counter above the form, Our standard section, time estimate beside the price, the call step in his words · v0.31, step 3 pills: Full detail (Best value), Interior only, Exterior only, three across, no question line above them (v0.29, 2026-12-05: the one-side choice)
   paste:   GHL -> Sites -> new page -> add ONE full-width section -> add a
            Custom Code element -> paste this whole file -> save. Nothing else
            on the page. Selling page: no nav bar, crest top-left in the hero.
   video:   ON THE PAGE since 2026-12-08 (sheltons-site/video/). Its link sits in data-video on
            the .vsl box (a .mp4 link is best; YouTube and Vimeo work). It
-           starts by itself, muted, when the page loads, with "Tap to
-           unmute" over it; the tap turns the sound on and starts it over.
+           starts by itself, muted, when the page loads, with a big play
+           button and "Tap to hear this" over it; the tap turns the sound on and starts it over.
            Empty = placeholder.
   form:    NOT CONNECTED YET. Four steps: contact -> address and vehicle ->
            condition, outside and inside picked apart -> the vehicles, the
@@ -198,8 +198,14 @@
 .spd .fhero h1{max-width:22ch}
 .spd .vsl{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05080f;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
 .spd .vsl iframe,.spd .vsl video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-.spd .vun{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;cursor:pointer;background:rgba(11,18,32,.18);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.spd .vun span{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:99px;padding:15px 22px;font:700 13px/1 var(--h);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.spd .vun{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;cursor:pointer;background:rgba(11,18,32,.46);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;-webkit-tap-highlight-color:transparent}
+.spd .vun em{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 14px 44px rgba(0,0,0,.55)}
+.spd .vun em:before{content:"";margin-left:9px;border-left:32px solid var(--blue);border-top:20px solid transparent;border-bottom:20px solid transparent}
+.spd .vun em:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:no-preference){.spd .vun em:after{animation:spdHear 1.6s ease-out infinite}}
+@keyframes spdHear{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.spd .vun span{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:99px;padding:16px 26px;font:800 16px/1 var(--h);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (max-width:600px){.spd .vun{gap:12px}.spd .vun em{width:68px;height:68px}.spd .vun em:before{margin-left:6px;border-left-width:23px;border-top-width:14px;border-bottom-width:14px}.spd .vun span{padding:13px 20px;font-size:13px}}
 .spd .vun i{width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4V5z' fill='white'/%3E%3Cpath d='M16 9l6 6M22 9l-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
 .spd .vun[hidden]{display:none}
 .spd .vbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.2);pointer-events:none;transition:opacity 1s linear}
@@ -738,8 +744,8 @@
     function post(o){try{el.contentWindow.postMessage(JSON.stringify(o),'*');}catch(x){}}
     v.innerHTML='';v.appendChild(el);
     if(kind==='file'){var pl=el.play();if(pl&&pl.catch)pl.catch(function(){});}
-    var un=document.createElement('button');un.type='button';un.className='vun';un.setAttribute('aria-label','Tap to unmute the video');
-    un.innerHTML='<span><i></i>Tap to unmute</span>';v.appendChild(un);
+    var un=document.createElement('button');un.type='button';un.className='vun';un.setAttribute('aria-label','Tap to hear the video');
+    un.innerHTML='<em></em><span><i></i>Tap to hear this</span>';v.appendChild(un);
     // the bar: it races at the start so the video reads as short, slows as it goes, and fades out once they're in.
     // BAR.pace = seconds for it to cross about two thirds; it fades from BAR.fade to BAR.gone (seconds into the video).
     var BAR={pace:90,fade:180,gone:240},bar=document.createElement('div'),pz=document.createElement('button');
