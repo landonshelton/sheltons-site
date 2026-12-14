@@ -134,6 +134,7 @@
   // on screen is hidden, so the first paint never flickers. Styles live in each page.
   function motion() {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.querySelector('.spd.no-motion')) return; // page opted out (free WCS, his ask 2026-12-14)
     var fold = innerHeight;
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
