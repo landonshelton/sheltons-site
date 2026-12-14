@@ -1,11 +1,12 @@
-<div id="spd-live" data-page="newsletter" data-v="58d8968f4a">
+<div id="spd-live" data-page="newsletter" data-v="7a138f12ca">
 <!--
   Shelton's Premium Detail · NEWSLETTER page
   slug:    /newsletter   (the welcome email's topic buttons land here)
   built:   2026-11-29, his idea the same night: thank them, let anyone pick
            topics any time, later hold past newsletters (offers left out).
-  form:    posts JSON to the GoHighLevel workflow "Newsletter page signup",
-           which re-sends the welcome email with the five topic buttons.
+  form:    posts JSON to the lead relay's /newsletter (since 2026-12-12; was
+           the GoHighLevel workflow "Newsletter page signup"), which keeps the
+           reader and sends the welcome email with the five topic buttons.
   paste:   GHL -> Sites -> this page -> ONE full-width section -> ONE Custom Code
            element -> paste this whole file -> save. Updates after that go live
            on their own (sitewire.js).
@@ -255,20 +256,14 @@
   var form=root.querySelector('.nl-form');if(!form)return;
   var msg=form.querySelector('.msg'),btn=form.querySelector('button');
   var boxes=[].slice.call(form.querySelectorAll('input[name=topic]'));
-  /* One post saves all five topics. tag, tag2..tag5 = topics to add (or x);
-     action, action2..action5 = topics to take off (or x).
-     HOOK: workflow "Newsletter topics from page", finds the contact by email.
-     HOOK_ID: workflow "Newsletter topics from email link", finds the contact
-     by the id the email's button carries as ?c=, so nothing is retyped. */
-  var HOOK='https://services.leadconnectorhq.com/hooks/APIZWTR9O23KwRhciukF/webhook-trigger/e983afc8-9fb7-4e53-9f9f-14a8a3ed5b0c';
-  var HOOK_ID='https://services.leadconnectorhq.com/hooks/APIZWTR9O23KwRhciukF/webhook-trigger/u1Wi6T0l7TzPrUdER19T';
+  /* Since 2026-12-12 the lead relay keeps the list (GoHighLevel is gone).
+     A new reader posts name, email and topics to /newsletter; the relay
+     stores them and sends the welcome email. A reader from an email link
+     (?c=) saves picks to /topics by that id, nothing retyped. */
   var cid='';try{cid=(new URLSearchParams(location.search).get('c')||'').trim();}catch(e){}
   if(!/^[A-Za-z0-9]{12,40}$/.test(cid))cid='';
   if(cid)form.classList.add('known');
-  /* RELAY: the lead relay's /topics door keeps each reader's picks by id, so
-     the boxes open already ticked on any device, and passes a save on to
-     HOOK_ID. If the relay is down, the save goes straight to HOOK_ID. */
-  var RELAY='https://iris-lead-relay-173264348499.us-central1.run.app/topics';
+  var BASE='https://iris-lead-relay-173264348499.us-central1.run.app',RELAY=BASE+'/topics';
   var KEY='spd-news-topics',touched=false;
   function tick(list){boxes.forEach(function(b){b.checked=list.indexOf(b.value)>-1;});}
   try{tick(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
@@ -281,9 +276,9 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(form.company.value)return;
-    var body={source:cid?'newsletter-link':'newsletter-page'};
-    boxes.forEach(function(b,i){var n=i?String(i+1):'';body['tag'+n]=b.checked?b.value:'x';body['action'+n]=b.checked?'x':b.value;});
-    if(cid){body.contact_id=cid;}
+    var picks=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
+    var body={topics:picks};
+    if(cid){body.c=cid;}
     else{
       var first=form.first_name.value.trim(),email=form.email.value.trim();
       if(!first){say('Add your first name.',1);form.first_name.focus();return;}
@@ -291,10 +286,7 @@
       body.first_name=first;body.email=email;
     }
     btn.disabled=true;say('Saving...');
-    function direct(){return fetch(cid?HOOK_ID:HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
-    var picks=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
-    var send=cid?fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:cid,topics:picks})})
-      .then(function(r){if(!r.ok)throw 0;return r;}).catch(direct):direct();
+    var send=fetch(cid?RELAY:BASE+'/newsletter',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
     send.then(function(r){if(!r.ok)throw 0;
         var on=boxes.filter(function(b){return b.checked;}),n=on.length;
         try{localStorage.setItem(KEY,JSON.stringify(on.map(function(b){return b.value;})));}catch(x){}
