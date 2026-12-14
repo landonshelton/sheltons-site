@@ -39,11 +39,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </script>
 </head>
 <body>
-<div id="spd-live" data-page="free-wcs" data-v="a41bb1bf91">
+<div id="spd-live" data-page="free-wcs" data-v="921fcbb61b">
 <!--
   Shelton's Premium Detail · FREE WASH, CLAY & SEAL lead magnet page
   slug:    /free-wcs (sheltonspremiumdetail.com/free-wcs/)
-  built:   2026-12-14 v0.9.1: year/make/model lists now load from his own domain, jsDelivr as backup (make and model showed as typed boxes on his screen when jsDelivr failed). v0.9: circle cut ("nvm just get rid of that"), "($160 value)" now in the form heading, line under the title now gray "Complete exterior reset with extra protection and care." (his words). v0.8.1: circle moved to the top-left corner of the W (his screenshot, "corner"). v0.8: $160 value circle sits on the top corner of "Wash", just "$160 value", blue and white (his ask); the ten steps collapse to number and title, tap to open (his ask). v0.7: gallery cut to 9 pairs (full rows of 3), every vehicle 2020 or newer on concrete, his rules. v0.6: $160 value moved to a round badge top right, line under the title now "100% Free" (his ask), title trimmed to "Wash, Clay & Seal." so "free" isn't said twice. v0.5: 25 exterior pairs, front three-quarter both sides, dirty befores only (his ask: "get rid of the ones that dont have a before... this angle"); his white dually cut ("that one is dirty", 2026-12-14) before/after pairs from the Drive Jobs folders, dark section right after the reviews; steps and FAQ swap backgrounds. v0.4: reviews board right under the form (his 12 longest five-star, word for word), then the ten steps with why, then FAQ; How it works cut. v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
+  built:   2026-12-14 v0.10: 2020+ on gravel, dirt or street gets a popup on submit, "we can't offer you this free one", with an email box for later offers (his ask). v0.9.1: year/make/model lists now load from his own domain, jsDelivr as backup (make and model showed as typed boxes on his screen when jsDelivr failed). v0.9: circle cut ("nvm just get rid of that"), "($160 value)" now in the form heading, line under the title now gray "Complete exterior reset with extra protection and care." (his words). v0.8.1: circle moved to the top-left corner of the W (his screenshot, "corner"). v0.8: $160 value circle sits on the top corner of "Wash", just "$160 value", blue and white (his ask); the ten steps collapse to number and title, tap to open (his ask). v0.7: gallery cut to 9 pairs (full rows of 3), every vehicle 2020 or newer on concrete, his rules. v0.6: $160 value moved to a round badge top right, line under the title now "100% Free" (his ask), title trimmed to "Wash, Clay & Seal." so "free" isn't said twice. v0.5: 25 exterior pairs, front three-quarter both sides, dirty befores only (his ask: "get rid of the ones that dont have a before... this angle"); his white dually cut ("that one is dirty", 2026-12-14) before/after pairs from the Drive Jobs folders, dark section right after the reviews; steps and FAQ swap backgrounds. v0.4: reviews board right under the form (his 12 longest five-star, word for word), then the ten steps with why, then FAQ; How it works cut. v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
            with the website so far for the free wash clay seal". v0.1.
   offer:   his terms 2026-12-14 (synapses/sheltons-premium-detail/sales/mini/free-wcs-lead-magnet.md):
            free WCS, $160 value for $0, 2020 or newer, concrete driveway only (December-only line off, his call 2026-12-14),
@@ -52,8 +52,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
            only source the relay takes today; offer=free-wcs tells them apart; condition
            reads FREE WASH CLAY SEAL so his text says so). No email asked, so no follow-up
            emails. No level fields, so Urable gets the customer and vehicle but no quote.
-           2019-or-older or "no driveway" stops the form and points to /landing_page.
-  track:   wcs_form_start, wcs_out_year, wcs_out_driveway, wcs_submit, generate_lead, Meta Lead.
+           2019-or-older stops the form and points to /landing_page. 2020+ with no concrete
+           driveway: popup on submit, "can't offer you this free one", email goes to the relay
+           /newsletter with topic offers (his ask 2026-12-14).
+  track:   wcs_form_start, wcs_out_year, wcs_out_driveway, wcs_no_concrete_popup, wcs_no_concrete_email, wcs_submit, generate_lead, Meta Lead.
            Every event and the lead carry ad = ?ad= tag. #test shows "Fill test answers".
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -455,6 +457,15 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 .spd .yn input:checked+span{border-color:var(--blue);background:var(--blue-bg);box-shadow:0 0 0 3px rgba(59,143,196,.18)}
 .spd .yn input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
 .spd .yn.bad span{border-color:#d64545}
+.spd .nomodal{position:fixed;inset:0;z-index:1000;background:rgba(11,18,32,.72);display:grid;place-items:center;padding:20px}
+.spd .nomodal[hidden]{display:none}
+.spd .nobox{position:relative;width:100%;max-width:440px;background:#fff;border-radius:16px;padding:30px 26px 26px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.spd .nobox h3{margin:0 0 10px;font:800 22px/1.25 var(--h);color:var(--navy);padding-right:24px}
+.spd .nobox p{margin:0 0 16px;font-size:15.5px;line-height:1.5;color:var(--soft)}
+.spd .nobox .cta{width:100%;border:0;cursor:pointer}
+.spd .nobox .noerr{margin:-6px 0 12px;color:#c0392b;font-size:14px}
+.spd .nox{position:absolute;top:10px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:var(--soft);cursor:pointer;padding:4px 8px}
+.spd .nostep{display:none}.spd .nostep.on{display:block}
 .spd .fstop{margin:-4px 0 14px;padding:12px 14px;border-radius:10px;background:#fff7e6;border:1px solid #f6d58f;font-size:14px;line-height:1.45;color:var(--navy)}
 .spd .fstop a{color:var(--blue);font-weight:700}
 .spd .std.one{grid-template-columns:1fr;max-width:620px}
@@ -519,7 +530,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <label><input type="radio" name="driveway" value="yes" required><span>Yes</span></label>
         <label><input type="radio" name="driveway" value="no"><span>No (gravel, street, lot)</span></label>
       </div>
-      <p class="fstop" data-stop="driveway" hidden>We need a concrete driveway for this one so the clay and sealant come out right. Our full detail works anywhere: <a href="/landing_page">see it here</a>.</p>
       <label class="fchk fsms"><input type="checkbox" name="sms_consent" value="yes" required><span>Text me about my appointment. Message and data rates may apply. Reply STOP to opt out. <a href="/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
       <p class="ferr" role="alert"></p>
       <div class="fnav"><button class="fnext" type="submit">Claim my free detail</button></div>
@@ -532,6 +542,23 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </div>
     <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
   </form>
+  <div class="nomodal" id="nomodal" hidden role="dialog" aria-modal="true" aria-labelledby="nomodal-h">
+    <div class="nobox">
+      <button type="button" class="nox" aria-label="Close">&times;</button>
+      <div class="nostep on" data-no="1">
+        <h3 id="nomodal-h">Sadly, we can't offer you this free one.</h3>
+        <p>It needs a concrete driveway so the clay and sealant come out right. Put down your email and we'll send you offers that might apply to you later.</p>
+        <label class="ff"><span>Email</span><input type="email" name="no_email" autocomplete="email" inputmode="email" placeholder="you@email.com"></label>
+        <p class="noerr" hidden>That email doesn't look right.</p>
+        <button type="button" class="cta big nosend">Send me offers</button>
+      </div>
+      <div class="nostep" data-no="2">
+        <h3>You're on the list<span class="noname"></span>.</h3>
+        <p>We'll email you when an offer fits your vehicle.</p>
+        <button type="button" class="cta big nodone">Close</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="sec">
@@ -645,7 +672,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     sel('vehicle_model','Pick the model',Object.keys(vd[m.value]).sort(),"My model isn't listed");}
   function onModel(){var d=F('vehicle_model');if(d.tagName==='SELECT'&&d.value==='__other')typed('vehicle_model','Model',1);}
   f.vehicle_year.addEventListener('change',onYear);F('vehicle_make').addEventListener('change',onMake);F('vehicle_model').addEventListener('change',onModel);
-  [].forEach.call(f.querySelectorAll('input[name=driveway]'),function(r){r.addEventListener('change',function(){stop('driveway',this.value==='no');if(this.value==='no')ev('wcs_out_driveway');});});
+  [].forEach.call(f.querySelectorAll('input[name=driveway]'),function(r){r.addEventListener('change',function(){if(this.value==='no')ev('wcs_out_driveway');});});
   // address: Google's suggestions, loaded on first touch, the same way as the full detail page
   (function(){var key=(f.getAttribute('data-maps-key')||'').trim(),inp=F('address'),asked=false;if(!key||!inp)return;
     function wire(){try{var ac=new google.maps.places.Autocomplete(inp,{types:['address'],componentRestrictions:{country:'us'},fields:['address_components','formatted_address']});
@@ -653,10 +680,22 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         (p.address_components||[]).forEach(function(c){if(c.types.indexOf('postal_code')>-1)f.dataset.zip=c.short_name;});inp.closest('.ff').classList.remove('bad');ev('wcs_address_picked');});}catch(x){}}
     inp.addEventListener('focus',function(){if(asked)return;asked=true;window.spdWcsMaps=wire;var sc=document.createElement('script');sc.async=true;
       sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&libraries=places&loading=async&callback=spdWcsMaps';document.head.appendChild(sc);});})();
+  // gravel, dirt or street with a 2020+ vehicle: popup on submit, email goes on the offers list (relay /newsletter)
+  var nm=document.getElementById('nomodal'),ne=nm.querySelector('[name=no_email]'),nerr=nm.querySelector('.noerr'),nsend=nm.querySelector('.nosend');
+  function openNo(){nm.hidden=false;document.body.style.overflow='hidden';ev('wcs_no_concrete_popup');setTimeout(function(){ne.focus();},50);}
+  function closeNo(){nm.hidden=true;document.body.style.overflow='';}
+  nm.querySelector('.nox').onclick=closeNo;nm.querySelector('.nodone').onclick=closeNo;
+  nm.addEventListener('click',function(e){if(e.target===nm)closeNo();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!nm.hidden)closeNo();});
+  nsend.onclick=function(){var em=ne.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){nerr.hidden=false;ne.focus();return;}nerr.hidden=true;
+    var first=f.first_name.value.trim();
+    if(!test){try{fetch(f.getAttribute('data-endpoint').replace(/\/form$/,'/newsletter'),{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({first_name:first,email:em,topics:['offers']})}).catch(function(){});}catch(x){}}
+    ev('wcs_no_concrete_email');nm.querySelector('.noname').textContent=first?', '+first:'';
+    nm.querySelector('[data-no="1"]').classList.remove('on');nm.querySelector('[data-no="2"]').classList.add('on');};
   if(test){var t=f.querySelector('.ftest');t.hidden=false;t.onclick=function(){f.first_name.value='Test';f.last_name.value='Lead';f.phone.value='9035550123';reveal();f.vehicle_year.value='2022';onYear();setTimeout(function(){F('vehicle_make').value='Ford';onMake();F('vehicle_model').value='F-150';},600);f.querySelector('input[name=driveway][value=yes]').checked=true;f.address.value='123 Test St, Gun Barrel City, TX 75156';f.sms_consent.checked=true;stop('year',false);stop('driveway',false);};}
   function bad(el,on){var l=el.closest('.ff,.fchk,.yn');if(l)l.classList.toggle('bad',on);}
   f.addEventListener('submit',function(e){
     e.preventDefault();err.classList.remove('on');if(rest.hidden){bad(f.first_name,!f.first_name.value.trim());bad(f.phone,!phoneOk());return;}
+    if(f.vehicle_year.value!=='older'&&(f.querySelector('input[name=driveway]:checked')||{}).value==='no'){openNo();return;}
     if(blocked()){err.textContent='This free one needs a 2020 or newer vehicle on a concrete driveway.';err.classList.add('on');return;}
     var digits=f.phone.value.replace(/\D/g,''),miss=[];
     [['first_name',!f.first_name.value.trim()],['phone',!(digits.length===10||(digits.length===11&&digits[0]==='1'))],['vehicle_year',!f.vehicle_year.value],['vehicle_make',!F('vehicle_make').value||F('vehicle_make').value==='__other'],['vehicle_model',!F('vehicle_model').value.trim()||F('vehicle_model').value==='__other'],['address',f.address.value.trim().length<6],['sms_consent',!f.sms_consent.checked]].forEach(function(c){bad(f[c[0]],c[1]);if(c[1])miss.push(c[0]);});
