@@ -39,16 +39,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </script>
 </head>
 <body>
-<div id="spd-live" data-page="free-wcs" data-v="7d456d3690">
+<div id="spd-live" data-page="free-wcs" data-v="34a9f36827">
 <!--
   Shelton's Premium Detail · FREE WASH, CLAY & SEAL lead magnet page
   slug:    /free-wcs (sheltonspremiumdetail.com/free-wcs/)
-  built:   2026-12-14 v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
+  built:   2026-12-14 v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
            with the website so far for the free wash clay seal". v0.1.
   offer:   his terms 2026-12-14 (synapses/sheltons-premium-detail/sales/mini/free-wcs-lead-magnet.md):
            free WCS, $160 value for $0, 2020 or newer, concrete driveway only (December-only line off, his call 2026-12-14),
            trim restoration on top. Design and form lifted from full-detail.ghl.html.
-  form:    one step. Posts once to the lead relay /form (source=full-detail-funnel, the
+  form:    posts stage=partial when name+phone are in, then to the lead relay /form (source=full-detail-funnel, the
            only source the relay takes today; offer=free-wcs tells them apart; condition
            reads FREE WASH CLAY SEAL so his text says so). No email asked, so no follow-up
            emails. No level fields, so Urable gets the customer and vehicle but no quote.
@@ -422,6 +422,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 .spd[class*=" spd-"]{width:calc(100vw - var(--sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--sbw,0px) / 2)!important;margin-right:0!important}
 
 /* free WCS page (2026-12-14) */
+.spd .frest{animation:swUp .35s cubic-bezier(.2,.7,.2,1) both}
 .spd.spd-freewcs .fhero{background:linear-gradient(180deg,rgba(11,18,32,.74) 0%,rgba(11,18,32,.6) 55%,rgba(11,18,32,.92) 100%),url(https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/hero-lexus.jpg) center 60%/cover no-repeat}
 .spd .fhero .sub.val{font:700 clamp(1.2rem,2.6vw,1.6rem)/1.3 var(--h);letter-spacing:.01em}
 .spd .fhero .sub.val b{color:var(--blue-l);font-weight:900}
@@ -473,6 +474,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <label class="ff"><span>Last name</span><input name="last_name" autocomplete="family-name" autocapitalize="words"></label>
       </div>
       <label class="ff"><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(903) 555-0123" required></label>
+      <div class="frest" hidden>
+      <label class="ff"><span>Address <em>(to make sure you're in our area)</em></span><input name="address" autocomplete="street-address" required></label>
       <label class="ff"><span>Year</span><select name="vehicle_year" required><option value="">Pick the year</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option value="older">2019 or older</option></select></label>
       <label class="ff"><span>Make</span><select name="vehicle_make" required disabled><option value="">Pick the year first</option></select></label>
               <label class="ff"><span>Model</span><select name="vehicle_model" required disabled><option value="">Pick the make first</option></select></label>
@@ -483,10 +486,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <label><input type="radio" name="driveway" value="no"><span>No (gravel, street, lot)</span></label>
       </div>
       <p class="fstop" data-stop="driveway" hidden>We need a concrete driveway for this one so the clay and sealant come out right. Our full detail works anywhere: <a href="/landing_page">see it here</a>.</p>
-      <label class="ff"><span>Address <em>(to make sure you're in our area)</em></span><input name="address" autocomplete="street-address" required></label>
       <label class="fchk fsms"><input type="checkbox" name="sms_consent" value="yes" required><span>Text me about my appointment. Message and data rates may apply. Reply STOP to opt out. <a href="/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
       <p class="ferr" role="alert"></p>
       <div class="fnav"><button class="fnext" type="submit">Claim my free detail</button></div>
+      </div>
     </div>
     <div class="fstep fdone" data-step="2" tabindex="-1">
       <div class="tick" aria-hidden="true"></div>
@@ -565,6 +568,15 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   var test=/#test/.test(location.hash);
   var ad=(location.search.match(/[?&]ad=([^&]+)/)||[])[1]||'none';
   function ev(n,p){p=p||{};p.ad=ad;if(test)return;try{if(window.gtag)gtag('event',n,p);}catch(x){}try{if(window.fbq)fbq('trackCustom',n,p);}catch(x){}}
+  // the rest of the form shows once first name and a full phone number are in (his ask, v0.3); a partial goes to the relay then
+  var rest=f.querySelector('.frest'),url0=f.getAttribute('data-endpoint');
+  function phoneOk(){var d=f.phone.value.replace(/\D/g,'');return d.length===10||(d.length===11&&d[0]==='1');}
+  function post(d){var b=Object.keys(d).filter(function(k){return d[k];}).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(d[k]);}).join('&');
+    if(url0){try{fetch(url0,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});}catch(x){}}}
+  function reveal(){if(!rest.hidden||!f.first_name.value.trim()||!phoneOk())return;rest.hidden=false;ev('wcs_step1_contact');
+    post({source:'full-detail-funnel',offer:'free-wcs',stage:'partial',first_name:f.first_name.value.trim(),last_name:f.last_name.value.trim(),phone:f.phone.value.trim(),
+      condition:'FREE WASH CLAY SEAL (started, not finished)',ad:ad,page:location.pathname,test:test?'yes':''});}
+  ['first_name','phone'].forEach(function(n){f[n].addEventListener('input',reveal);f[n].addEventListener('change',reveal);});
   var started=false;f.addEventListener('focusin',function(){if(!started){started=true;ev('wcs_form_start');}});
   function stop(name,on){var s=f.querySelector('[data-stop="'+name+'"]');if(s)s.hidden=!on;}
   function blocked(){return f.vehicle_year.value==='older'||(f.querySelector('input[name=driveway]:checked')||{}).value==='no';}
@@ -593,10 +605,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         (p.address_components||[]).forEach(function(c){if(c.types.indexOf('postal_code')>-1)f.dataset.zip=c.short_name;});inp.closest('.ff').classList.remove('bad');ev('wcs_address_picked');});}catch(x){}}
     inp.addEventListener('focus',function(){if(asked)return;asked=true;window.spdWcsMaps=wire;var sc=document.createElement('script');sc.async=true;
       sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&libraries=places&loading=async&callback=spdWcsMaps';document.head.appendChild(sc);});})();
-  if(test){var t=f.querySelector('.ftest');t.hidden=false;t.onclick=function(){f.first_name.value='Test';f.last_name.value='Lead';f.phone.value='9035550123';f.vehicle_year.value='2022';onYear();setTimeout(function(){F('vehicle_make').value='Ford';onMake();F('vehicle_model').value='F-150';},600);f.querySelector('input[name=driveway][value=yes]').checked=true;f.address.value='123 Test St, Gun Barrel City, TX 75156';f.sms_consent.checked=true;stop('year',false);stop('driveway',false);};}
+  if(test){var t=f.querySelector('.ftest');t.hidden=false;t.onclick=function(){f.first_name.value='Test';f.last_name.value='Lead';f.phone.value='9035550123';reveal();f.vehicle_year.value='2022';onYear();setTimeout(function(){F('vehicle_make').value='Ford';onMake();F('vehicle_model').value='F-150';},600);f.querySelector('input[name=driveway][value=yes]').checked=true;f.address.value='123 Test St, Gun Barrel City, TX 75156';f.sms_consent.checked=true;stop('year',false);stop('driveway',false);};}
   function bad(el,on){var l=el.closest('.ff,.fchk,.yn');if(l)l.classList.toggle('bad',on);}
   f.addEventListener('submit',function(e){
-    e.preventDefault();err.classList.remove('on');
+    e.preventDefault();err.classList.remove('on');if(rest.hidden){bad(f.first_name,!f.first_name.value.trim());bad(f.phone,!phoneOk());return;}
     if(blocked()){err.textContent='This free one needs a 2020 or newer vehicle on a concrete driveway.';err.classList.add('on');return;}
     var digits=f.phone.value.replace(/\D/g,''),miss=[];
     [['first_name',!f.first_name.value.trim()],['phone',!(digits.length===10||(digits.length===11&&digits[0]==='1'))],['vehicle_year',!f.vehicle_year.value],['vehicle_make',!F('vehicle_make').value||F('vehicle_make').value==='__other'],['vehicle_model',!F('vehicle_model').value.trim()||F('vehicle_model').value==='__other'],['address',f.address.value.trim().length<6],['sms_consent',!f.sms_consent.checked]].forEach(function(c){bad(f[c[0]],c[1]);if(c[1])miss.push(c[0]);});
