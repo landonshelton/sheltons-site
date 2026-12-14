@@ -110,6 +110,9 @@
   function swap() {
     var w = document.getElementById('spd-live');
     if (!w || !w.getAttribute('data-page')) return Promise.resolve();
+    // On his own domain the page is already the newest build; a swap from the
+    // raw copy (cached up to 5 minutes) flashed the old version back (2026-12-14).
+    if (/(^|\.)sheltonspremiumdetail\.com$/.test(location.hostname)) return Promise.resolve();
     return fetch(PAGES + w.getAttribute('data-page') + '.html?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw r.status; return r.text(); })
       .then(function (t) {
