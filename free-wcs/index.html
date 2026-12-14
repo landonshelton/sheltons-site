@@ -39,11 +39,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </script>
 </head>
 <body>
-<div id="spd-live" data-page="free-wcs" data-v="4cb753394d">
+<div id="spd-live" data-page="free-wcs" data-v="3516dcb54e">
 <!--
   Shelton's Premium Detail · FREE WASH, CLAY & SEAL lead magnet page
   slug:    /free-wcs (sheltonspremiumdetail.com/free-wcs/)
-  built:   2026-12-14 v0.5: 25 exterior pairs, front three-quarter both sides, dirty befores only (his ask: "get rid of the ones that dont have a before... this angle"); his white dually cut ("that one is dirty", 2026-12-14) before/after pairs from the Drive Jobs folders, dark section right after the reviews; steps and FAQ swap backgrounds. v0.4: reviews board right under the form (his 12 longest five-star, word for word), then the ten steps with why, then FAQ; How it works cut. v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
+  built:   2026-12-14 v0.6: $160 value moved to a round badge top right, line under the title now "100% Free" (his ask), title trimmed to "Wash, Clay & Seal." so "free" isn't said twice. v0.5: 25 exterior pairs, front three-quarter both sides, dirty befores only (his ask: "get rid of the ones that dont have a before... this angle"); his white dually cut ("that one is dirty", 2026-12-14) before/after pairs from the Drive Jobs folders, dark section right after the reviews; steps and FAQ swap backgrounds. v0.4: reviews board right under the form (his 12 longest five-star, word for word), then the ten steps with why, then FAQ; How it works cut. v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
            with the website so far for the free wash clay seal". v0.1.
   offer:   his terms 2026-12-14 (synapses/sheltons-premium-detail/sales/mini/free-wcs-lead-magnet.md):
            free WCS, $160 value for $0, 2020 or newer, concrete driveway only (December-only line off, his call 2026-12-14),
@@ -476,14 +476,20 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 .spd .bacta{margin-top:40px}
 @media (max-width:1000px){.spd .bagrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.spd .bagrid{grid-template-columns:1fr;gap:18px}}
+.spd .fhero .vbadge{position:absolute;top:16px;right:20px;width:112px;height:112px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center;transform:rotate(8deg);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.85),inset 0 0 0 6px var(--blue)}
+.spd .fhero .vbadge small{font:800 9.5px/1.15 var(--h);letter-spacing:.08em;text-transform:uppercase;max-width:80px}
+.spd .fhero .vbadge b{font:900 30px/1 var(--h);letter-spacing:-.02em}
+.spd .fhero .sub.val b{font-size:clamp(1.5rem,3.4vw,2.1rem);text-transform:uppercase;letter-spacing:.02em}
+@media (max-width:600px){.spd.spd-freewcs .fhero{padding-top:112px}.spd .fhero .vbadge{width:88px;height:88px;top:12px;right:12px}.spd .fhero .vbadge b{font-size:23px}.spd .fhero .vbadge small{font-size:7.5px;max-width:64px}}
 </style>
 
 <div class="spd spd-freewcs">
 
 <section class="hero fhero">
   <img class="crest" src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/logo.png" width="200" height="147" alt="Shelton's Premium Detail">
-  <h1>Wash, Clay &amp; Seal. 100% free.</h1>
-  <p class="sub val"><b>$160</b> value for <b>$0</b></p>
+  <div class="vbadge" aria-label="Wash, Clay and Seal, $160 value"><small>Wash, Clay &amp; Seal</small><b>$160</b><small>value</small></div>
+  <h1>Wash, Clay &amp; Seal.</h1>
+  <p class="sub val"><b>100% Free</b></p>
   <div class="btns"><a class="cta big" href="#start">Claim my free detail</a></div>
   <div class="rating"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span class="stars">★★★★★</span><b data-live="rating">5<span class="sw-dot">.</span>0</b><span class="sep">|</span><span><span data-live="reviews">86</span> reviews</span></div>
 </section>
