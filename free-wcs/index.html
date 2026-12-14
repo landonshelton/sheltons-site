@@ -39,11 +39,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </script>
 </head>
 <body>
-<div id="spd-live" data-page="free-wcs" data-v="49f9c4ee0f">
+<div id="spd-live" data-page="free-wcs" data-v="a41bb1bf91">
 <!--
   Shelton's Premium Detail · FREE WASH, CLAY & SEAL lead magnet page
   slug:    /free-wcs (sheltonspremiumdetail.com/free-wcs/)
-  built:   2026-12-14 v0.9: circle cut ("nvm just get rid of that"), "($160 value)" now in the form heading, line under the title now gray "Complete exterior reset with extra protection and care." (his words). v0.8.1: circle moved to the top-left corner of the W (his screenshot, "corner"). v0.8: $160 value circle sits on the top corner of "Wash", just "$160 value", blue and white (his ask); the ten steps collapse to number and title, tap to open (his ask). v0.7: gallery cut to 9 pairs (full rows of 3), every vehicle 2020 or newer on concrete, his rules. v0.6: $160 value moved to a round badge top right, line under the title now "100% Free" (his ask), title trimmed to "Wash, Clay & Seal." so "free" isn't said twice. v0.5: 25 exterior pairs, front three-quarter both sides, dirty befores only (his ask: "get rid of the ones that dont have a before... this angle"); his white dually cut ("that one is dirty", 2026-12-14) before/after pairs from the Drive Jobs folders, dark section right after the reviews; steps and FAQ swap backgrounds. v0.4: reviews board right under the form (his 12 longest five-star, word for word), then the ten steps with why, then FAQ; How it works cut. v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
+  built:   2026-12-14 v0.9.1: year/make/model lists now load from his own domain, jsDelivr as backup (make and model showed as typed boxes on his screen when jsDelivr failed). v0.9: circle cut ("nvm just get rid of that"), "($160 value)" now in the form heading, line under the title now gray "Complete exterior reset with extra protection and care." (his words). v0.8.1: circle moved to the top-left corner of the W (his screenshot, "corner"). v0.8: $160 value circle sits on the top corner of "Wash", just "$160 value", blue and white (his ask); the ten steps collapse to number and title, tap to open (his ask). v0.7: gallery cut to 9 pairs (full rows of 3), every vehicle 2020 or newer on concrete, his rules. v0.6: $160 value moved to a round badge top right, line under the title now "100% Free" (his ask), title trimmed to "Wash, Clay & Seal." so "free" isn't said twice. v0.5: 25 exterior pairs, front three-quarter both sides, dirty befores only (his ask: "get rid of the ones that dont have a before... this angle"); his white dually cut ("that one is dirty", 2026-12-14) before/after pairs from the Drive Jobs folders, dark section right after the reviews; steps and FAQ swap backgrounds. v0.4: reviews board right under the form (his 12 longest five-star, word for word), then the ten steps with why, then FAQ; How it works cut. v0.3: only name and phone show first, the rest (address first) opens once they're in, partial sent then. v0.2: no December, no ticks, "$160 value for $0", year/make/model pick lists, address suggestions on first touch. v0.1 same day, his order: "build that landing page based on everything we have
            with the website so far for the free wash clay seal". v0.1.
   offer:   his terms 2026-12-14 (synapses/sheltons-premium-detail/sales/mini/free-wcs-lead-magnet.md):
            free WCS, $160 value for $0, 2020 or newer, concrete driveway only (December-only line off, his call 2026-12-14),
@@ -498,7 +498,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <section class="fsec" id="start">
   <div class="fcount"><b data-live="vehicles">229</b><span>Vehicles detailed by our team at Shelton's Premium Detail</span></div>
-  <form class="fcard" data-endpoint="https://iris-lead-relay-173264348499.us-central1.run.app/form" data-vehicles="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" novalidate>
+  <form class="fcard" data-endpoint="https://iris-lead-relay-173264348499.us-central1.run.app/form" data-vehicles="https://sheltonspremiumdetail.com/vehicles/" data-maps-key="AIzaSyBbI-KRwi6vqjgBX1xOD_caDk8NbNUViVA" novalidate>
     <button class="ftest" type="button" hidden>Fill test answers</button>
     <div class="fstep on" data-step="1">
       <h2>Claim your free Wash, Clay &amp; Seal <span class="v160">($160 value)</span></h2>
@@ -636,7 +636,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   function typed(n,ph,focus){var o=F(n);if(o.tagName==='INPUT')return o;var x=document.createElement('input');x.name=n;x.required=true;x.autocapitalize='words';x.placeholder=ph;o.parentNode.replaceChild(x,o);if(focus)x.focus();return x;}
   function onYear(){var y=f.vehicle_year.value;stop('year',y==='older');if(y==='older')ev('wcs_out_year');
     if(!/^\d{4}$/.test(y)){vd=null;sel('vehicle_make','Pick the year first',[]);sel('vehicle_model','Pick the make first',[]);return;}
-    (vc[y]||(vc[y]=fetch(VEH+y+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}))).then(function(d){if(f.vehicle_year.value!==y)return;vd=d;
+    (vc[y]||(vc[y]=fetch(VEH+y+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/vehicles/'+y+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});}))).then(function(d){if(f.vehicle_year.value!==y)return;vd=d;
       sel('vehicle_make','Pick the make',Object.keys(d).sort(),"My make isn't listed");sel('vehicle_model','Pick the make first',[]);})
     .catch(function(){delete vc[y];vd=null;typed('vehicle_make','Ford');typed('vehicle_model','F-150');});}
   function onMake(){var m=F('vehicle_make');if(m.tagName!=='SELECT')return;
