@@ -39,7 +39,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </script>
 </head>
 <body>
-<div id="spd-live" data-page="free-wcs-quote" data-v="2e1776152a">
+<div id="spd-live" data-page="free-wcs-quote" data-v="cde0ff7182">
 <!--
   Shelton's Premium Detail · the FREE WASH, CLAY & SEAL quote, our own
   slug:    /free-wcs/quote (sheltonspremiumdetail.com/free-wcs/quote/?n=First&v=Vehicle)
@@ -54,7 +54,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
            Wash Clay and Seal. (Lvl 1 Exterior), word for word (synapses/sheltons-premium-detail/sales/urable-menu.md);
            change it there first. The $50 deposit line is his FAQ wording from the free-wcs page.
            Name and vehicle come from the link (?n, ?v), written as text only.
-  track:   wcs_quote_view.
+  track:   wcs_quote_view; and with ?k= (a short hash of the lead's phone, put there by the relay) one post to the
+           relay's /seen, so the CRM can show the quote was opened (his ask 2026-12-20, "Add all of those").
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +160,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   var d=new Date();
   document.getElementById("q-gen").textContent="Generated on "+d.toLocaleDateString("en-US",{month:"numeric",day:"numeric",year:"2-digit"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
   try{window.gtag&&gtag("event","wcs_quote_view",{page:"free-wcs-quote"})}catch(_){}
+  var k=(q.get("k")||"").toLowerCase();
+  if(/^[0-9a-f]{12}$/.test(k)){try{
+    var u="https://iris-lead-relay-173264348499.us-central1.run.app/seen",body=new URLSearchParams({k:k});
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(u,body)))fetch(u,{method:"POST",body:body,keepalive:true,mode:"no-cors"});
+  }catch(_){}}
 })();
 </script>
 </div>
