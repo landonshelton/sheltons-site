@@ -1,0 +1,108 @@
+<div id="spd-live" data-page="free-wcs-quote" data-v="91df90aee0">
+<!--
+  Shelton's Premium Detail · the FREE WASH, CLAY & SEAL quote, our own
+  slug:    /free-wcs/quote (sheltonspremiumdetail.com/free-wcs/quote/?n=First&v=Vehicle)
+  built:   2026-12-20 v0.1. His words: "Why can't you just use the formula since you already have it to
+           send it from our CRM? We will need it for when we replace Urable anyway." then "Add the link to it then."
+  what:    the quote a lead sees after the free WCS form, linked in the relay's text to them
+           (compose_lead_ack in app/leads/relay.py). Same lines as the Urable quote the relay makes:
+           Wash Clay and Seal $160, "Wash Clay and Seal on the house" -$160, total $0. The $50 deposit
+           line is his FAQ wording from the free-wcs page. Name and vehicle come from the link (?n, ?v),
+           written as text only; with neither, the page still reads right.
+  steps:   the ten steps are copied from free-wcs.ghl.html (his Urable list); change them there first.
+  track:   wcs_quote_view, wcs_quote_call.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<style>
+.spd{--navy:#0b1220;--footer:#080d18;--blue:#3b8fc4;--blue-l:#7fbce4;--blue-bg:#eef6fc;--bg2:#f7f8fa;--soft:#4a5568;--muted:#8896a4;--line:#e8ecf0;--h:'Montserrat',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
+  font-family:var(--b);font-size:16px;color:var(--navy);background:var(--bg2);position:relative;width:100%;min-width:0;min-height:100vh;line-height:1.5;text-align:left;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.spd *,.spd *::before,.spd *::after{box-sizing:border-box}
+.spd img{max-width:100%;border:0}
+.spd p,.spd h1,.spd h2,.spd ul{margin:0}
+.spd a{text-decoration:none}
+.spd .qtop{background:var(--navy);color:#fff;text-align:center;padding:28px 20px 76px}
+.spd .qtop img{width:112px;height:auto;display:block;margin:0 auto 14px}
+.spd .qtop .k{font:700 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--blue-l)}
+.spd .qtop h1{font:900 clamp(1.7rem,6vw,2.5rem)/1.1 var(--h);letter-spacing:-.02em;margin-top:10px;overflow-wrap:anywhere}
+.spd .qtop .veh{margin-top:8px;color:#c9d3df;font-size:16px;overflow-wrap:anywhere}
+.spd .qcard{max-width:640px;margin:-52px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(11,18,32,.14);padding:8px 22px 22px;position:relative}
+.spd .qrow{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.spd .qrow b{font:800 16px/1.3 var(--h)}
+.spd .qrow span.s{display:block;font-size:13.5px;color:var(--soft);margin-top:3px}
+.spd .qrow .amt{font:800 17px/1 var(--h);white-space:nowrap}
+.spd .qrow.off .amt{color:var(--blue)}
+.spd .qtot{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px}
+.spd .qtot b{font:800 13px/1 var(--h);letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.spd .qtot .amt{font:900 44px/1 var(--h);letter-spacing:-.03em}
+.spd .qdep{background:var(--blue-bg);border-radius:12px;padding:14px 16px;font-size:14.5px;display:flex;gap:12px;align-items:center}
+.spd .qdep b{font:900 20px/1 var(--h);color:var(--blue);white-space:nowrap}
+.spd .qnext{max-width:640px;margin:22px auto 0;padding:0 20px;text-align:center}
+.spd .qnext p{font-size:16px;color:var(--navy)}
+.spd .cta{background:var(--blue);color:#fff;border-radius:99px;font:700 12px/1 var(--h);letter-spacing:.18em;text-transform:uppercase;padding:17px 30px;white-space:nowrap;display:inline-block;text-align:center;margin-top:14px}
+.spd .qsteps{padding:34px 16px 44px}
+.spd .qsteps h2{font:900 clamp(1.3rem,4.6vw,1.8rem)/1.15 var(--h);letter-spacing:-.02em;text-align:center;margin-bottom:18px}
+.spd .wsteps{max-width:640px;margin:0 auto;padding:0;list-style:none;display:grid;gap:10px}
+.spd .wsteps li{background:#fff;border:1px solid var(--line);border-radius:14px}
+.spd .wsteps summary{display:grid;grid-template-columns:44px 1fr 16px;gap:12px;align-items:center;padding:16px 18px;cursor:pointer;list-style:none}
+.spd .wsteps summary::-webkit-details-marker{display:none}
+.spd .wsteps summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.spd .wsteps details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.spd .wsteps .sn{font:900 21px/1 var(--h);color:var(--blue);letter-spacing:-.02em}
+.spd .wsteps b{display:block;font:800 16px/1.25 var(--h);color:var(--navy)}
+.spd .wsteps .sb{padding:0 18px 16px 74px}
+.spd .wsteps p{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--navy)}
+.spd .wsteps p.why{margin:0;color:var(--soft)}
+.spd .wsteps p.why em{font-style:normal;font-weight:700;color:var(--blue)}
+.spd .qfoot{background:var(--footer);color:#8896a4;text-align:center;font-size:13px;padding:22px 16px}
+.spd .qfoot a{color:#c9d3df}
+@media (max-width:480px){.spd .qcard{margin-left:12px;margin-right:12px;padding:4px 16px 16px}.spd .qtot .amt{font-size:38px}.spd .wsteps .sb{padding:0 16px 16px 16px}}
+</style>
+
+<div class="spd spd-wcsquote no-motion">
+
+<section class="qtop">
+  <img src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/img/logo.png" width="200" height="147" alt="Shelton's Premium Detail">
+  <p class="k">Your free detail</p>
+  <h1 id="q-name">Wash, Clay &amp; Seal</h1>
+  <p class="veh" id="q-veh" hidden></p>
+</section>
+
+<section class="qcard" aria-label="What you get">
+  <div class="qrow"><div><b>Wash, Clay &amp; Seal</b><span class="s">Full exterior, ten steps, listed below</span></div><div class="amt">$160</div></div>
+  <div class="qrow off"><div><b>Wash, Clay &amp; Seal on the house</b></div><div class="amt">&minus;$160</div></div>
+  <div class="qtot"><b>Total</b><div class="amt">$0</div></div>
+  <div class="qdep"><b>$50</b><span>deposit holds your spot. Refunded once the service is done.</span></div>
+</section>
+
+<section class="qnext">
+  <p>We&rsquo;ll call you shortly to get you on the schedule.</p>
+  <a class="cta" id="q-call" href="tel:+14302721405">Call (430) 272-1405</a>
+</section>
+
+<section class="qsteps">
+  <h2>What it comes with</h2>
+  <ol class="wsteps"><li><details><summary><span class="sn">01</span><b>Bug and foam pre-wash</b></summary><div class="sb"><p>Bug remover on the front end, then a full coat of foam over the whole vehicle, left to sit and rinsed off.</p><p class="why"><em>Why:</em> Most swirl marks come from rubbing grit into the paint. Letting foam lift the bugs and loose dirt first means less of it is there when a mitt touches the paint.</p></div></details></li><li><details><summary><span class="sn">02</span><b>Wheels, tires, wheel wells and barrels</b></summary><div class="sb"><p>Every wheel cleaned face and barrel, tires scrubbed, wheel wells sprayed out.</p><p class="why"><em>Why:</em> They&#x27;re the dirtiest part of the vehicle, full of brake dust. We do them first so that grime doesn&#x27;t splash back onto paint we&#x27;ve already washed.</p></div></details></li><li><details><summary><span class="sn">03</span><b>Snow foam and two-bucket hand wash</b></summary><div class="sb"><p>Another layer of foam, then a hand wash top to bottom with a soft mitt. One bucket holds the soap, the other holds clean water with a grit guard, and the mitt gets rinsed after every section.</p><p class="why"><em>Why:</em> The rinse bucket is where the dirt goes, so it doesn&#x27;t go back on your paint. No brushes, no tunnel, nothing that leaves scratches behind.</p></div></details></li><li><details><summary><span class="sn">04</span><b>Iron remover</b></summary><div class="sb"><p>Sprayed over the paint and wheels, left to work, then rinsed. It turns purple as it reacts.</p><p class="why"><em>Why:</em> Brake dust and rail dust are tiny bits of metal that stick in the paint. Washing can&#x27;t move them, but this dissolves them, and the purple shows you it was there.</p></div></details></li><li><details><summary><span class="sn">05</span><b>Clay bar decontamination</b></summary><div class="sb"><p>A clay bar glides over every panel on a layer of lubricant, glass included, pulling out what&#x27;s stuck in the surface: overspray, tree sap, road film.</p><p class="why"><em>Why:</em> Run your hand over your paint before and after and you&#x27;ll feel it: rough, then smooth as glass. Sealant only bonds to clean paint, so this is why ours lasts months and not weeks.</p></div></details></li><li><details><summary><span class="sn">06</span><b>Full rinse and hand dry</b></summary><div class="sb"><p>Rinsed top to bottom, windows dried first, then the whole vehicle by hand with plush microfiber.</p><p class="why"><em>Why:</em> Texas water leaves spots if it dries on its own. Drying the glass first and drying everything by hand keeps it clear.</p></div></details></li><li><details><summary><span class="sn">07</span><b>Windows inside and out</b></summary><div class="sb"><p>Every window cleaned on both sides.</p><p class="why"><em>Why:</em> Clean glass on the outside doesn&#x27;t matter much if the haze is on the inside, where you&#x27;re looking through it.</p></div></details></li><li><details><summary><span class="sn">08</span><b>Trim restored</b></summary><div class="sb"><p>Faded black plastic trim brought back to a deep, even black.</p><p class="why"><em>Why:</em> Gray, chalky trim makes a clean vehicle still look old. This is extra, on top of the normal list.</p></div></details></li><li><details><summary><span class="sn">09</span><b>Ceramic sealant on the paint, wheels and glass</b></summary><div class="sb"><p>A silica-based sealant wiped on and buffed off every painted panel, every wheel face and the glass.</p><p class="why"><em>Why:</em> Water beads and rolls off, dirt has a harder time sticking, and it guards the paint from the sun. It lasts about six months, and every wash in between is easier.</p></div></details></li><li><details><summary><span class="sn">10</span><b>Tire shine</b></summary><div class="sb"><p>A dressing on the tires to finish it off.</p><p class="why"><em>Why:</em> Black tires are the last thing you notice and the first thing that looks off when they&#x27;re missing.</p></div></details></li></ol>
+</section>
+
+<footer class="qfoot">Shelton&rsquo;s Premium Detail &middot; Cedar Creek Lake &middot; <a href="https://sheltonspremiumdetail.com/">sheltonspremiumdetail.com</a></footer>
+
+</div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function clean(s,n){return (s||"").replace(/[\u0000-\u001f<>]/g,"").replace(/\s+/g," ").trim().slice(0,n)}
+  var n=clean(q.get("n"),30),v=clean(q.get("v"),60);
+  if(n)document.getElementById("q-name").textContent=n+"\u2019s Wash, Clay & Seal";
+  if(v){var e=document.getElementById("q-veh");e.textContent=v;e.hidden=false}
+  function ev(name){try{window.gtag&&gtag("event",name,{page:"free-wcs-quote"})}catch(_){}}
+  ev("wcs_quote_view");
+  document.getElementById("q-call").addEventListener("click",function(){ev("wcs_quote_call")});
+})();
+</script>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/landonshelton/sheltons-site@main/sitewire.js" data-ga4="G-ZVRP0SLZQV" defer></script>
