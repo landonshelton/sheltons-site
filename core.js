@@ -101,7 +101,7 @@
     // booking clicks count as conversions
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a');
-      if (a && (a.href.indexOf('urable.com') > -1 || a.getAttribute('href') === '#book')) {
+      if (a && (a.href.indexOf('urable.com') > -1 || a.getAttribute('href') === '#book' || (a.classList.contains('cta') && a.getAttribute('href') === '/detailing'))) {
         window.gtag('event', 'book_click', { page: location.pathname, label: (a.textContent || '').trim().slice(0, 60) });
       }
     }, true);
